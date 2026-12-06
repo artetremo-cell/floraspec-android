@@ -15,6 +15,7 @@ Ganz ohne Kamera-Technik, nur mit dem Handy:
 
 > **Neuer Name:** Die App hieß bis Dezember 2026 **Planty** (Teil von „Planty healthcare“). Planty ist jetzt unser Maskottchen 🌱.
 > Wer die alte Version 0.0.1 installiert hat: Die FloraSpec-App ist für Android eine neue App – die alte bitte einmal deinstallieren.
+> Pflanzen und Fotos der alten App werden dabei nicht übernommen (sie liegen im privaten Speicher der alten App und verschwinden mit ihr).
 
 ## Installieren
 

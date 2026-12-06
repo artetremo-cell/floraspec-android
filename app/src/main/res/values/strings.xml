@@ -274,4 +274,22 @@
     <string name="karte_nicht_gefunden">Card not found automatically – please set the corners by hand.</string>
     <string name="kamera_nicht_bereit">The camera is not ready yet. Wait a moment or pick a photo from the gallery.</string>
     <string name="kamera_haengt">The camera did not respond. Try again or pick a photo from the gallery.</string>
+    <string name="profil">Plant profile</string>
+    <string name="kein_profil">No profile chosen</string>
+    <string name="profil_waehlen">Choose profile</string>
+    <string name="profil_vorschlag">Suggestion from the plant name: %1$s</string>
+    <string name="profil_ansehen">Guide values</string>
+    <string name="profil_suchen">Search (e.g. tomato, mint, cactus)</string>
+    <string name="profil_keins">No profile</string>
+    <string name="profil_hinweis">Guide values for climate and light per phase – useful when you place the plant or check on it. The same profiles as in Planty on the PC.</string>
+    <string name="profil_grenzen">Cold / heat limit</string>
+    <string name="profil_tag">Day</string>
+    <string name="profil_nacht">Night</string>
+    <string name="profil_licht">Light</string>
+    <string name="profil_stunden">%1$s h per day</string>
+    <string name="profil_temp">Temperature</string>
+    <string name="profil_rlf">Humidity</string>
+    <string name="profil_vpd">VPD</string>
+    <string name="profil_vpd_info">VPD (vapour pressure deficit) combines temperature and humidity: too low = too damp, too high = the plant dries out.</string>
+    <string name="profil_nichts_gefunden">No profile found. "Windowsill", "Balcony" or "Garden" fit almost any plant.</string>
 </resources>

@@ -181,7 +181,7 @@ private fun ErkennungKarte(app: AppZustand, p: Pflanze, e: ErkennungErgebnis) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val name = erster.namen.firstOrNull() ?: erster.name
             if (p.art != name) OutlinedButton(onClick = {
-                app.pflanze(p.id)?.let { app.speicher.speichern(it.copy(art = name)); app.geaendert() }
+                app.artUebernehmen(p, name)
             }) { Text(stringResource(R.string.uebernehmen)) }
             erster.link?.let { l -> TextButton(onClick = { links.openUri(l) }) { Text(stringResource(R.string.mehr_erfahren)) } }
         }

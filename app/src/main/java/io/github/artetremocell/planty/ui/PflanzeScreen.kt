@@ -74,6 +74,7 @@ fun PflanzeScreen(app: AppZustand, id: String) {
             Zeile(stringResource(R.string.referenz), referenzName(ReferenzArt.von(p.referenz)))
             TextButton(onClick = { referenz = true }) { Text(stringResource(R.string.aendern)) }
         }
+        ProfilKarte(app, p)
         if (p.besuche.size >= 2) VerlaufKarte(p)
         Text(stringResource(R.string.besuche), style = MaterialTheme.typography.titleMedium)
         if (p.besuche.isEmpty()) Text(stringResource(R.string.noch_kein_besuch))

@@ -10,6 +10,9 @@ import io.github.artetremocell.planty.daten.Besuch
 import io.github.artetremocell.planty.daten.Einstellungen
 import io.github.artetremocell.planty.daten.Foto
 import io.github.artetremocell.planty.daten.Pflanze
+import io.github.artetremocell.planty.daten.Profil
+import io.github.artetremocell.planty.daten.Profile
+import org.json.JSONObject
 import io.github.artetremocell.planty.daten.Speicher
 
 /** Wohin die App gerade zeigt. Ein Stapel – „Zurück“ nimmt das oberste weg. */
@@ -22,6 +25,7 @@ sealed interface Ziel {
     data object Einstellungen : Ziel
     data class Anleitung(val thema: String) : Ziel
     data object Hilfe : Ziel
+    data class ProfilZeigen(val profilId: String) : Ziel
 }
 
 /** Eine Stippvisite, die gerade aufgenommen wird (noch nicht gespeichert). */
@@ -36,7 +40,7 @@ class Entwurf(val pflanzeId: String, startWinkel: List<String>) {
 /** markiert = Referenz markiert oder übersprungen (bei Pflanzen ohne Referenz egal). */
 data class EntwurfFoto(val datei: String, val winkel: String, val marke: ReferenzMarke? = null, val markiert: Boolean = false)
 
-class AppZustand(context: Context) {
+class AppZustand(private val context: Context) {
     val speicher = Speicher(context.filesDir)
     val einstellungen = Einstellungen(context)
     val stapel = mutableStateListOf<Ziel>(Ziel.Start)
@@ -67,6 +71,28 @@ class AppZustand(context: Context) {
     fun geaendert() { version.value++ }
 
     fun pflanze(id: String): Pflanze? = speicher.lesen(id)
+
+    private var profilCache: Pair<String, List<Profil>>? = null
+    /** Mitgelieferte Pflanzenprofile in der Sprache des Handys, alphabetisch – keine Pflanze vorn. */
+    fun profile(): List<Profil> {
+        val sprache = Profile.sprache()
+        profilCache?.let { (s, l) -> if (s == sprache) return l }
+        val liste = (context.assets.list(Profile.ORDNER) ?: emptyArray()).filter { it.endsWith(".json") }.mapNotNull { n ->
+            try {
+                Profile.ausJson(JSONObject(context.assets.open("${Profile.ORDNER}/$n").bufferedReader().use { it.readText() }), sprache)
+            } catch (e: Exception) { null }
+        }.sortedBy { it.name.lowercase() }
+        profilCache = sprache to liste
+        return liste
+    }
+    fun profil(id: String?): Profil? = id?.let { i -> profile().firstOrNull { it.id == i } }
+
+    /** Erkannten Namen übernehmen; passt er zu einem Profil und ist noch keins gewählt, wird es gleich gesetzt. */
+    fun artUebernehmen(p: Pflanze, art: String) {
+        val akt = pflanze(p.id) ?: return
+        speicher.speichern(akt.copy(art = art, profil = akt.profil ?: Profile.passend(art, profile())?.id))
+        geaendert()
+    }
 
     /** Stippvisite starten: gleiche Winkel wie beim letzten Mal, sonst nur „oben“. */
     fun stippvisiteStarten(p: Pflanze) {

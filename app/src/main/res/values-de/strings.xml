@@ -273,4 +273,22 @@
     <string name="karte_nicht_gefunden">Karte nicht automatisch gefunden – bitte die Ecken von Hand setzen.</string>
     <string name="kamera_nicht_bereit">Die Kamera ist noch nicht bereit. Warte einen Moment oder nimm ein Foto aus der Galerie.</string>
     <string name="kamera_haengt">Die Kamera hat nicht geantwortet. Versuch es noch einmal oder nimm ein Foto aus der Galerie.</string>
+    <string name="profil">Pflanzenprofil</string>
+    <string name="kein_profil">Kein Profil gewählt</string>
+    <string name="profil_waehlen">Profil wählen</string>
+    <string name="profil_vorschlag">Vorschlag aus dem Pflanzennamen: %1$s</string>
+    <string name="profil_ansehen">Richtwerte</string>
+    <string name="profil_suchen">Suchen (z. B. Tomate, Minze, Kaktus)</string>
+    <string name="profil_keins">Kein Profil</string>
+    <string name="profil_hinweis">Richtwerte für Klima und Licht je Phase – hilfreich beim Aufstellen und bei der Stippvisite. Dieselben Profile wie in Planty am PC.</string>
+    <string name="profil_grenzen">Kälte- / Hitzegrenze</string>
+    <string name="profil_tag">Tag</string>
+    <string name="profil_nacht">Nacht</string>
+    <string name="profil_licht">Licht</string>
+    <string name="profil_stunden">%1$s h pro Tag</string>
+    <string name="profil_temp">Temperatur</string>
+    <string name="profil_rlf">Luftfeuchte</string>
+    <string name="profil_vpd">VPD</string>
+    <string name="profil_vpd_info">VPD (Dampfdruckdefizit) fasst Temperatur und Luftfeuchte zusammen: zu niedrig = zu feucht, zu hoch = die Pflanze trocknet aus.</string>
+    <string name="profil_nichts_gefunden">Kein Profil gefunden. „Fensterbrett“, „Balkon“ oder „Garten“ passen für fast jede Pflanze.</string>
 </resources>

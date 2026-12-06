@@ -16,6 +16,7 @@ import io.github.artetremocell.planty.ui.EinstellungenScreen
 import io.github.artetremocell.planty.ui.HilfeScreen
 import io.github.artetremocell.planty.ui.KameraScreen
 import io.github.artetremocell.planty.ui.PflanzeScreen
+import io.github.artetremocell.planty.ui.ProfilScreen
 import io.github.artetremocell.planty.ui.PlantyTheme
 import io.github.artetremocell.planty.ui.ReferenzScreen
 import io.github.artetremocell.planty.ui.StartScreen
@@ -44,5 +45,6 @@ fun PlantyApp() {
         Ziel.Einstellungen -> EinstellungenScreen(app)
         is Ziel.Anleitung -> AnleitungScreen(app, z.thema)
         Ziel.Hilfe -> HilfeScreen(app)
+        is Ziel.ProfilZeigen -> ProfilScreen(app, z.profilId)
     }
 }

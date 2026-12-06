@@ -27,3 +27,9 @@ mit demselben Schlüssel über eine installierte App installieren.
 ## Versionen
 
 `versionName` folgt 0.0.x während der Beta; `versionCode` wird bei jedem Release um 1 erhöht.
+
+## Pflanzenprofile
+
+`app/src/main/assets/pflanzenprofile/*.json` sind Kopien aus der PC-Version
+(`planty-healthcare/pflanzenprofile_eingebaut`, gleiches Format `planty_profil` 2). Bei Änderungen dort hierher
+kopieren; `cannabis.json` ist am PC im Code eingebaut und wurde daraus erzeugt. `ProfileTest` prüft alle Dateien.

@@ -41,6 +41,7 @@ data class Pflanze(
     val referenz: String?,          // ReferenzArt.schluessel oder null = ohne Referenz
     val art: String? = null,        // erkannter Name (aus der Online-Erkennung, falls übernommen)
     val besuche: List<Besuch> = emptyList(),
+    val profil: String? = null,     // id eines Pflanzenprofils (assets/pflanzenprofile) oder null
 )
 
 /** Alles liegt im privaten App-Speicher: filesDir/pflanzen/<id>/pflanze.json + Fotos. Nichts verlässt das Handy. */
@@ -87,6 +88,7 @@ class Speicher(private val wurzel: File) {
             put("id", p.id); put("name", p.name); put("erstellt", p.erstellt)
             put("referenz", p.referenz ?: JSONObject.NULL)
             put("art", p.art ?: JSONObject.NULL)
+            put("profil", p.profil ?: JSONObject.NULL)
             put("besuche", JSONArray().apply {
                 p.besuche.forEach { b ->
                     put(JSONObject().apply {
@@ -123,6 +125,7 @@ class Speicher(private val wurzel: File) {
                 erstellt = o.getLong("erstellt"),
                 referenz = o.textOderNull("referenz"),
                 art = o.textOderNull("art"),
+                profil = if (o.has("profil")) o.textOderNull("profil") else null,
                 besuche = (0 until besuche.length()).map { i ->
                     val b = besuche.getJSONObject(i)
                     val fotos = b.optJSONArray("fotos") ?: JSONArray()

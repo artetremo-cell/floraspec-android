@@ -1,0 +1,149 @@
+{
+  "planty_profil": 2,
+  "id": "cannabis",
+  "name": "Cannabis",
+  "namen": [
+    "cannabis",
+    "hanf",
+    "hemp",
+    "marihuana",
+    "marijuana"
+  ],
+  "beschreibung": "Übliche VPD-Tabellen für Cannabis, Blatt etwas kühler als die Luft; nachts (Lampe aus) etwa 4–6 °C kühler. Warnt unter 12 °C und über 32 °C. Orientierung, keine Pflicht.",
+  "kaelte": 12.0,
+  "hitze": 32.0,
+  "phasen": [
+    {
+      "id": "wachstum",
+      "name": "Wachstum",
+      "vpd": [
+        0.8,
+        1.2
+      ],
+      "temp": [
+        22,
+        28
+      ],
+      "rlf": [
+        55,
+        70
+      ],
+      "nacht": {
+        "vpd": [
+          0.45,
+          0.85
+        ],
+        "temp": [
+          18,
+          24
+        ],
+        "rlf": [
+          55,
+          70
+        ]
+      }
+    },
+    {
+      "id": "fruehe_bluete",
+      "name": "Frühe Blüte",
+      "vpd": [
+        1.0,
+        1.4
+      ],
+      "temp": [
+        22,
+        26
+      ],
+      "rlf": [
+        50,
+        60
+      ],
+      "nacht": {
+        "vpd": [
+          0.65,
+          0.9
+        ],
+        "temp": [
+          18,
+          22
+        ],
+        "rlf": [
+          50,
+          60
+        ]
+      }
+    },
+    {
+      "id": "bluete",
+      "name": "Blüte",
+      "vpd": [
+        1.2,
+        1.5
+      ],
+      "temp": [
+        20,
+        26
+      ],
+      "rlf": [
+        45,
+        55
+      ],
+      "nacht": {
+        "vpd": [
+          0.7,
+          0.95
+        ],
+        "temp": [
+          17,
+          21
+        ],
+        "rlf": [
+          45,
+          55
+        ]
+      }
+    },
+    {
+      "id": "endbluete",
+      "name": "Endblüte",
+      "vpd": [
+        1.4,
+        1.6
+      ],
+      "temp": [
+        18,
+        24
+      ],
+      "rlf": [
+        35,
+        45
+      ],
+      "nacht": {
+        "vpd": [
+          0.85,
+          1.1
+        ],
+        "temp": [
+          15,
+          20
+        ],
+        "rlf": [
+          35,
+          45
+        ]
+      }
+    }
+  ],
+  "uebersetzungen": {
+    "en": {
+      "name": "Cannabis",
+      "beschreibung": "Common VPD charts for cannabis, leaf slightly cooler than the air; at night (lamp off) about 4–6 °C cooler. Warns below 12 °C and above 32 °C. Guidance, not a rule.",
+      "phasen": {
+        "wachstum": "Vegetative",
+        "fruehe_bluete": "Early flower",
+        "bluete": "Flower",
+        "endbluete": "Late flower"
+      }
+    }
+  }
+}

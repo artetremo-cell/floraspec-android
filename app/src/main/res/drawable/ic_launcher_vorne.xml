@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Planty-Symbol (marke/planty-app-icon.svg), in die sichere Zone des adaptiven Icons verkleinert -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.62" android:scaleY="0.62">
+        <group android:translateX="56" android:translateY="56" android:scaleX="0.78125" android:scaleY="0.78125">
+            <path android:pathData="M48,150 V78 Q48,48 78,48 H150" android:strokeColor="#FFFFFF" android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M362,48 H434 Q464,48 464,78 V150" android:strokeColor="#FFFFFF" android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M464,362 V434 Q464,464 434,464 H362" android:strokeColor="#FFFFFF" android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M150,464 H78 Q48,464 48,434 V362" android:strokeColor="#FFFFFF" android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <group android:pivotX="256" android:pivotY="256" android:rotation="45">
+                <path android:pathData="M256,446 L256,402" android:strokeColor="#FFFFFF" android:strokeWidth="22" android:strokeLineCap="round"/>
+                <path android:pathData="M256,410 C140,320 142,175 256,66 C370,175 372,320 256,410 Z" android:fillColor="#5FC456"/>
+                <path android:pathData="M256,372 L226,300 L272,262 L236,196 L256,132" android:strokeColor="#FFFFFF" android:strokeWidth="20" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <path android:pathData="M226,148 L256,108 L286,148" android:strokeColor="#FFFFFF" android:strokeWidth="20" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            </group>
+            <path android:pathData="M92,112 A20,20 0 1,0 132,112 A20,20 0 1,0 92,112 Z" android:fillColor="#C6F36B"/>
+        </group>
+    </group>
+</vector>

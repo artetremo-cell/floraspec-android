@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Planty" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hintergrund</item>
+    </style>
+    <color name="hintergrund">#F8FBF5</color>
+    <color name="icon_hintergrund">#173F26</color>
+</resources>

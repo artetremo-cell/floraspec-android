@@ -58,7 +58,7 @@ data class ErkennungErgebnis(val dienst: String, val zeit: Long, val vorschlaege
             ErkennungErgebnis(o.getString("dienst"), o.optLong("zeit"), (0 until l.length()).map { i ->
                 val v = l.getJSONObject(i)
                 Vorschlag(v.getString("name"), v.optJSONArray("namen").texte(), v.t("familie"), v.optDouble("p", 0.0),
-                    v.t("link"), v.t("beschreibung"), v.t("giessen"), v.t("licht"), v.t("boden"), v.t("giftig"))
+                    sichererLink(v.t("link")), v.t("beschreibung"), v.t("giessen"), v.t("licht"), v.t("boden"), v.t("giftig"))
             }, if (o.isNull("rest")) null else o.optInt("rest"))
         } catch (e: Exception) { null }
     }
@@ -86,7 +86,7 @@ data class GesundheitErgebnis(val dienst: String, val zeit: Long, val gesund: Do
                 (0 until l.length()).map { i ->
                     val p = l.getJSONObject(i)
                     Problem(p.getString("name"), p.optDouble("p", 0.0), p.t("beschreibung"), p.t("bio"), p.t("chemie"),
-                        p.t("vorbeugung"), p.t("link"))
+                        p.t("vorbeugung"), sichererLink(p.t("link")))
                 })
         } catch (e: Exception) { null }
     }
@@ -210,7 +210,7 @@ object PlantId : Dienst {
                 namen = d.optJSONArray("common_names").texte(),
                 familie = d.optJSONObject("taxonomy")?.t("family"),
                 wahrscheinlichkeit = s.optDouble("probability", 0.0),
-                link = d.t("url"),
+                link = sichererLink(d.t("url")),
                 beschreibung = d.wert("description"),
                 giessen = d.wert("best_watering"),
                 licht = d.wert("best_light_condition"),
@@ -240,7 +240,7 @@ object PlantId : Dienst {
                 biologisch = beh?.wert("biological"),
                 chemisch = beh?.wert("chemical"),
                 vorbeugung = beh?.wert("prevention"),
-                link = d.t("url"),
+                link = sichererLink(d.t("url")),
             )
         }
         return GesundheitErgebnis(id, System.currentTimeMillis(), gesund, liste.take(5))
@@ -295,6 +295,9 @@ internal object Http {
 }
 
 internal fun enc(s: String): String = URLEncoder.encode(s, "UTF-8")
+
+/** Nur https-Links aus Antworten der Dienste öffnen – kein intent:, javascript:, file: o. Ä. (die Adresse kommt vom Server). */
+internal fun sichererLink(s: String?): String? = s?.trim()?.takeIf { it.startsWith("https://", ignoreCase = true) && it.length <= 2000 }
 internal fun JSONObject.t(k: String): String? = if (!has(k) || isNull(k)) null else optString(k).ifBlank { null }
 internal fun JSONObject.zahl(k: String): Int? = if (!has(k) || isNull(k)) null else optInt(k)
 internal fun JSONArray?.texte(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { optString(it).ifBlank { null } }

@@ -272,4 +272,6 @@
     <string name="a_ds_3">API keys are encrypted with Android\'s keystore and are not backed up. On a new phone, simply enter them again.</string>
     <string name="karte_gefunden">Planty card found automatically ✓ Quickly check that the points sit on the corners.</string>
     <string name="karte_nicht_gefunden">Card not found automatically – please set the corners by hand.</string>
+    <string name="kamera_nicht_bereit">The camera is not ready yet. Wait a moment or pick a photo from the gallery.</string>
+    <string name="kamera_haengt">The camera did not respond. Try again or pick a photo from the gallery.</string>
 </resources>

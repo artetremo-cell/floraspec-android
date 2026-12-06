@@ -151,8 +151,13 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     val steuerung = remember {
         LifecycleCameraController(context).apply { setEnabledUseCases(LifecycleCameraController.IMAGE_CAPTURE) }
     }
+    // Auslöser erst freigeben, wenn CameraX fertig ist (manche Handys brauchen dafür ein paar Sekunden)
+    var kameraBereit by remember { mutableStateOf(false) }
     DisposableEffect(erlaubt) {
-        if (erlaubt) steuerung.bindToLifecycle(besitzer)
+        if (erlaubt) {
+            steuerung.bindToLifecycle(besitzer)
+            steuerung.initializationFuture.addListener({ kameraBereit = true }, ContextCompat.getMainExecutor(context))
+        }
         onDispose { steuerung.unbind() }
     }
 
@@ -225,7 +230,7 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
                         if (datei != null && winkel != null) e.fotos.add(EntwurfFoto(datei.name, winkel)) else fehler = f
                     }
                 },
-                enabled = erlaubt && !beschaeftigt && winkel != null,
+                enabled = erlaubt && kameraBereit && !beschaeftigt && winkel != null,
                 modifier = Modifier.size(76.dp),
                 shape = CircleShape,
                 colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary),
@@ -251,13 +256,22 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     }
 }
 
-private fun ausloesen(context: Context, steuerung: LifecycleCameraController, ziel: File, fertig: (File?, String?) -> Unit) {
+private fun ausloesen(context: Context, steuerung: LifecycleCameraController, ziel: File, fertigRoh: (File?, String?) -> Unit) {
+    // nur die erste Rückmeldung zählt; meldet sich die Kamera nicht, gibt die Zeitgrenze den Auslöser wieder frei
+    val erledigt = java.util.concurrent.atomic.AtomicBoolean(false)
+    val fertig: (File?, String?) -> Unit = { d, f -> if (erledigt.compareAndSet(false, true)) fertigRoh(d, f) }
+    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+        { fertig(null, context.getString(R.string.kamera_haengt)) }, 20_000)
     val roh = File(context.cacheDir, "roh_${System.currentTimeMillis()}.jpg")
-    steuerung.takePicture(
+    if (steuerung.cameraInfo == null) {   // Kamera (noch) nicht verfügbar – nicht abstürzen
+        fertig(null, context.getString(R.string.kamera_nicht_bereit)); return
+    }
+    try { steuerung.takePicture(
         ImageCapture.OutputFileOptions.Builder(roh).build(),
         ContextCompat.getMainExecutor(context),
         object : ImageCapture.OnImageSavedCallback {
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                if (erledigt.get()) { roh.delete(); return }
                 Thread {
                     val ok = try { Bilder.normalisieren(roh, ziel); true } catch (e: Exception) { false }
                     ContextCompat.getMainExecutor(context).execute {
@@ -271,7 +285,9 @@ private fun ausloesen(context: Context, steuerung: LifecycleCameraController, zi
                 fertig(null, context.getString(R.string.fehler_foto) + "\n" + exception.message)
             }
         },
-    )
+    ) } catch (e: IllegalStateException) {
+        fertig(null, context.getString(R.string.kamera_nicht_bereit))
+    }
 }
 
 /** Lichtsensor des Handys in Lux (null, wenn keiner eingebaut ist). */

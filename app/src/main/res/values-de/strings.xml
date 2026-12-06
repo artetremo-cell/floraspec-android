@@ -271,4 +271,6 @@
     <string name="a_ds_3">API-Schlüssel werden mit dem Schlüsselspeicher von Android verschlüsselt und nicht gesichert. Auf einem neuen Handy trägst du sie einfach neu ein.</string>
     <string name="karte_gefunden">Planty-Karte automatisch gefunden ✓ Prüf kurz, ob die Punkte auf den Ecken sitzen.</string>
     <string name="karte_nicht_gefunden">Karte nicht automatisch gefunden – bitte die Ecken von Hand setzen.</string>
+    <string name="kamera_nicht_bereit">Die Kamera ist noch nicht bereit. Warte einen Moment oder nimm ein Foto aus der Galerie.</string>
+    <string name="kamera_haengt">Die Kamera hat nicht geantwortet. Versuch es noch einmal oder nimm ein Foto aus der Galerie.</string>
 </resources>

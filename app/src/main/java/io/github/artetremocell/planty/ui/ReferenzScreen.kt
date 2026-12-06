@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.artetremocell.planty.R
+import io.github.artetremocell.planty.analyse.KartenSuche
 import io.github.artetremocell.planty.analyse.ReferenzArt
 import io.github.artetremocell.planty.analyse.ReferenzMarke
 import io.github.artetremocell.planty.daten.Speicher
@@ -74,13 +75,21 @@ fun ReferenzScreen(app: AppZustand, pflanzeId: String, fotoIndex: Int) {
         if (b == null) {
             CircularProgressIndicator()
         } else {
-            // Startvorschlag: Markierung des vorigen Fotos (Referenz liegt meist am selben Platz), sonst mittig
+            // Startvorschlag: Planty-Karte automatisch gefunden, sonst Markierung des vorigen Fotos
+            // (Referenz liegt meist am selben Platz), sonst mittig
+            val gefunden = remember(ef.datei) {
+                if (art == ReferenzArt.KARTE) KartenSuche.suchen(Bilder.pixel(b), b.width, b.height) else null
+            }
             val start = remember(ef.datei) {
-                e.fotos.getOrNull(fotoIndex - 1)?.marke?.takeIf { it.art == art }
+                gefunden ?: e.fotos.getOrNull(fotoIndex - 1)?.marke?.takeIf { it.art == art }
                     ?: p.besuche.lastOrNull()?.fotos?.firstOrNull { it.winkel == ef.winkel }?.let { Speicher.marke(it) }?.takeIf { it.art == art }
                     ?: ReferenzMarke.vorschlag(art, b.width, b.height)
             }
             var marke by remember(ef.datei) { mutableStateOf(start) }
+            if (art == ReferenzArt.KARTE) Text(
+                stringResource(if (gefunden != null) R.string.karte_gefunden else R.string.karte_nicht_gefunden),
+                color = if (gefunden != null) PlantyGruen else Warnorange, style = MaterialTheme.typography.titleSmall,
+            )
             Markierer(b.asImageBitmap(), marke) { marke = it }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { app.zurueckTaste() }) { Text(stringResource(R.string.ueberspringen)) }
@@ -102,8 +111,10 @@ fun ReferenzScreen(app: AppZustand, pflanzeId: String, fotoIndex: Int) {
 private fun Markierer(bild: ImageBitmap, marke: ReferenzMarke, aendern: (ReferenzMarke) -> Unit) {
     var griff by remember { mutableStateOf(-1) }      // -1 nichts, -2 alles verschieben, sonst Index
     var finger by remember { mutableStateOf<Offset?>(null) }
+    var startFinger by remember { mutableStateOf(Offset.Zero) }
+    var startMarke by remember { mutableStateOf(marke) }
     val aktuell by androidx.compose.runtime.rememberUpdatedState(marke)
-    val farbe = MaterialTheme.colorScheme.tertiary
+    val farbe = Color(0xFFFF2BD6)          // Magenta: hebt sich von Blättern, Erde und Karte ab
 
     fun griffe(m: ReferenzMarke, s: Size): List<Offset> = if (m.art.rund) {
         val (x, y) = m.punkte[0]
@@ -127,22 +138,25 @@ private fun Markierer(bild: ImageBitmap, marke: ReferenzMarke, aendern: (Referen
                             else -> -2
                         }
                         finger = o
+                        startFinger = o
+                        startMarke = aktuell
                     },
                     onDragEnd = { griff = -1; finger = null },
                     onDragCancel = { griff = -1; finger = null },
-                    onDrag = { change, d ->
+                    onDrag = { change, _ ->
                         change.consume()
                         finger = change.position
-                        val dx = d.x / size.width.toDouble()
-                        val dy = d.y / size.height.toDouble()
-                        val m = aktuell
+                        // absolut ab Startpunkt rechnen: so geht die Anfass-Schwelle nicht verloren, die Ecke folgt dem Finger genau
+                        val dx = (change.position.x - startFinger.x) / size.width.toDouble()
+                        val dy = (change.position.y - startFinger.y) / size.height.toDouble()
+                        val m = startMarke
                         fun k(v: Double) = v.coerceIn(0.0, 1.0)
                         aendern(when {
                             griff == -2 -> m.copy(punkte = m.punkte.map { (x, y) -> k(x + dx) to k(y + dy) })
                             m.art.rund && griff == 1 -> {
                                 val (cx, cy) = m.punkte[0]
-                                val px = change.position.x / size.width.toDouble()
-                                val py = change.position.y / size.height.toDouble()
+                                val px = k(cx + m.radius + dx)
+                                val py = k(cy + dy)
                                 m.copy(radius = hypot(px - cx, (py - cy) * size.height / size.width).coerceIn(0.01, 0.5))
                             }
                             griff >= 0 -> m.copy(punkte = m.punkte.mapIndexed { i, (x, y) -> if (i == griff) k(x + dx) to k(y + dy) else x to y })
@@ -184,8 +198,9 @@ private fun Markierer(bild: ImageBitmap, marke: ReferenzMarke, aendern: (Referen
                 clipPath(kreis) {
                     drawImage(bild, IntOffset(qx, qy), IntSize(quelleB, quelleH),
                         IntOffset((mitte.x - r).roundToInt(), (mitte.y - r).roundToInt()), IntSize((2 * r).roundToInt(), (2 * r).roundToInt()))
-                    drawLine(Color.Red, Offset(mitte.x - 10, mitte.y), Offset(mitte.x + 10, mitte.y), 2f)
-                    drawLine(Color.Red, Offset(mitte.x, mitte.y - 10), Offset(mitte.x, mitte.y + 10), 2f)
+                    val l = 14.dp.toPx()
+                    drawLine(farbe, Offset(mitte.x - l, mitte.y), Offset(mitte.x + l, mitte.y), 2.dp.toPx())
+                    drawLine(farbe, Offset(mitte.x, mitte.y - l), Offset(mitte.x, mitte.y + l), 2.dp.toPx())
                 }
                 drawCircle(Color.White, radius = r, center = mitte, style = Stroke(3.dp.toPx()))
             }

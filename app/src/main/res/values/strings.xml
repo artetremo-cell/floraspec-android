@@ -41,13 +41,14 @@
     <string name="tipp_oben">Hold the phone level above the plant; the whole plant should fit in the picture.</string>
     <string name="tipp_vorne">Take a step back and photograph the plant from the front, at half its height.</string>
     <string name="tipp_seite">Now a quarter turn around the plant and once more from the side.</string>
-    <string name="referenz_ins_bild">Place the reference (%1$s) flat next to the plant, at leaf height.</string>
+    <string name="referenz_ins_bild">Place the reference flat next to the plant, at leaf height.</string>
     <string name="kamera_erlauben">Planty needs the camera to photograph your plant. Photos stay on your phone.</string>
     <string name="erlauben">Allow</string>
     <string name="geisterbild">Ghost image (last photo)</string>
     <string name="geist_erster_besuch">On your next visit Planty overlays this photo as a ghost image so you shoot from the same distance.</string>
     <string name="licht_jetzt">Light right now: %1$d lux (phone light sensor)</string>
     <string name="fertig_ohne_rest">Done</string>
+    <string name="aus_galerie">From gallery</string>
     <string name="gross_titel">That\'s a big one!</string>
     <string name="gross_text">The plant already fills a large part of the picture, so from above Planty can\'t see every leaf. Would you like to add photos from the front and from the side? That makes the measurement more accurate – and next time Planty will ask for the same angles automatically.</string>
     <string name="ja_weitere">Yes, 2 more photos</string>
@@ -95,7 +96,7 @@
     <string name="ton_sattgruen">deep green</string>
     <string name="ton_gruen">green</string>
     <string name="licht">Light</string>
-    <string name="kein_lichtsensor">no light sensor</string>
+    <string name="kein_lichtsensor">not measured</string>
     <string name="lux_dunkel">dark</string>
     <string name="lux_schatten">shady</string>
     <string name="lux_hell">bright</string>
@@ -178,7 +179,7 @@
     <string name="wie_bekomme_ich">How do I get a key for %1$s?</string>
     <string name="internet">Internet</string>
     <string name="ohne_nachfrage">Send without asking</string>
-    <string name="ohne_nachfrage_text">When off, Planty asks before every upload to a recognition service. Otherwise Quick Visit never connects to the internet.</string>
+    <string name="ohne_nachfrage_text">When off, Planty asks before every upload to a recognition service. Without online recognition, Quick Visit never connects to the internet.</string>
     <string name="referenzkarte">Reference card</string>
     <string name="referenzkarte_text">PDF to print: two cards with a black square of exactly 5 × 5 cm and a test ruler to check your printer\'s scaling.</string>
     <string name="pdf_speichern">Save PDF</string>
@@ -269,4 +270,6 @@
     <string name="a_ds_2">Only when you tap “Identify plant” or “Check diseases” and agree are the photos of this quick visit sent to the chosen service. Location data is removed first.</string>
     <string name="a_ds_3t">Your keys</string>
     <string name="a_ds_3">API keys are encrypted with Android\'s keystore and are not backed up. On a new phone, simply enter them again.</string>
+    <string name="karte_gefunden">Planty card found automatically ✓ Quickly check that the points sit on the corners.</string>
+    <string name="karte_nicht_gefunden">Card not found automatically – please set the corners by hand.</string>
 </resources>

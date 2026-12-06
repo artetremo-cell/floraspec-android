@@ -40,13 +40,14 @@
     <string name="tipp_oben">Halte das Handy waagerecht über die Pflanze, die ganze Pflanze sollte ins Bild passen.</string>
     <string name="tipp_vorne">Geh einen Schritt zurück und fotografiere die Pflanze von vorne, auf halber Höhe.</string>
     <string name="tipp_seite">Jetzt eine Vierteldrehung um die Pflanze herum und noch einmal von der Seite.</string>
-    <string name="referenz_ins_bild">Leg die Referenz (%1$s) flach auf Höhe der Blätter neben die Pflanze.</string>
+    <string name="referenz_ins_bild">Leg die Referenz flach auf Höhe der Blätter neben die Pflanze.</string>
     <string name="kamera_erlauben">Planty braucht die Kamera, um deine Pflanze zu fotografieren. Die Fotos bleiben auf deinem Handy.</string>
     <string name="erlauben">Erlauben</string>
     <string name="geisterbild">Geisterbild (letztes Foto)</string>
     <string name="geist_erster_besuch">Beim nächsten Besuch blendet Planty dieses Foto als Geisterbild ein, damit du aus dem gleichen Abstand fotografierst.</string>
     <string name="licht_jetzt">Licht gerade: %1$d Lux (Lichtsensor des Handys)</string>
     <string name="fertig_ohne_rest">Fertig</string>
+    <string name="aus_galerie">Aus Galerie</string>
     <string name="gross_titel">Ganz schön groß!</string>
     <string name="gross_text">Die Pflanze füllt schon einen großen Teil des Bildes. Von oben sieht Planty dann nicht mehr alle Blätter. Magst du sie noch von vorne und von der Seite fotografieren? Dann wird die Messung genauer – und Planty fragt beim nächsten Mal automatisch nach den gleichen Winkeln.</string>
     <string name="ja_weitere">Ja, 2 Fotos mehr</string>
@@ -94,7 +95,7 @@
     <string name="ton_sattgruen">sattgrün</string>
     <string name="ton_gruen">grün</string>
     <string name="licht">Licht</string>
-    <string name="kein_lichtsensor">kein Lichtsensor</string>
+    <string name="kein_lichtsensor">nicht gemessen</string>
     <string name="lux_dunkel">dunkel</string>
     <string name="lux_schatten">schattig</string>
     <string name="lux_hell">hell</string>
@@ -177,7 +178,7 @@
     <string name="wie_bekomme_ich">Wie bekomme ich einen Schlüssel für %1$s?</string>
     <string name="internet">Internet</string>
     <string name="ohne_nachfrage">Ohne Nachfrage senden</string>
-    <string name="ohne_nachfrage_text">Wenn aus, fragt Planty vor jedem Senden an einen Erkennungsdienst nach. Sonst verbindet sich die Stippvisite nie mit dem Internet.</string>
+    <string name="ohne_nachfrage_text">Wenn aus, fragt Planty vor jedem Senden an einen Erkennungsdienst nach. Ohne Online-Erkennung verbindet sich die Stippvisite nie mit dem Internet.</string>
     <string name="referenzkarte">Referenzkarte</string>
     <string name="referenzkarte_text">PDF zum Ausdrucken: zwei Karten mit einem schwarzen Quadrat von genau 5 × 5 cm und ein Prüflineal, ob der Drucker richtig skaliert.</string>
     <string name="pdf_speichern">PDF speichern</string>
@@ -268,4 +269,6 @@
     <string name="a_ds_2">Nur wenn du „Pflanze erkennen“ oder „Krankheiten prüfen“ tippst und zustimmst, gehen die Fotos dieser Stippvisite an den gewählten Dienst. Standortdaten werden vorher entfernt.</string>
     <string name="a_ds_3t">Deine Schlüssel</string>
     <string name="a_ds_3">API-Schlüssel werden mit dem Schlüsselspeicher von Android verschlüsselt und nicht gesichert. Auf einem neuen Handy trägst du sie einfach neu ein.</string>
+    <string name="karte_gefunden">Planty-Karte automatisch gefunden ✓ Prüf kurz, ob die Punkte auf den Ecken sitzen.</string>
+    <string name="karte_nicht_gefunden">Karte nicht automatisch gefunden – bitte die Ecken von Hand setzen.</string>
 </resources>

@@ -76,7 +76,8 @@ private fun FotoAnsicht(app: AppZustand, p: Pflanze, b: Besuch) {
             if (markiert) Bilder.auswerten(datei, Speicher.marke(foto))?.let { Bilder.overlay(it) } else Bilder.laden(datei, Bilder.ANALYSE_SEITE)
         }
     }
-    Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(MaterialTheme.shapes.medium)) {
+    val verhaeltnis = bild?.let { it.width.toFloat() / it.height } ?: (3f / 4f)
+    Box(Modifier.fillMaxWidth().aspectRatio(verhaeltnis).clip(MaterialTheme.shapes.medium)) {
         bild?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
             ?: CircularProgressIndicator(Modifier.align(Alignment.Center))
     }
@@ -194,6 +195,3 @@ private fun VergleichZeilen(titel: String, v: Wachstum.Vergleich) {
         if (v.inCm2) "  (${zahl(v.vorherWert, 0)} → ${zahl(v.jetztWert, 0)} cm²)" else "")
     v.proTag?.let { Zeile(stringResource(R.string.pro_tag), (if (it >= 0) "+" else "") + zahl(it, 2) + " %") }
 }
-
-@Composable
-fun Abstand() = Box(Modifier.size(4.dp))

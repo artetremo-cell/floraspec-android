@@ -10,6 +10,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -128,6 +129,24 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     }
 
     val lux = rememberLichtsensor(context)
+    // Alternativ: vorhandenes Foto aus der Galerie (dann ohne Lichtmessung – das Licht von damals kennt Planty nicht)
+    val galerie = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val w = e.naechsterWinkel()
+        if (uri == null || w == null) return@rememberLauncherForActivityResult
+        beschaeftigt = true
+        scope.launch {
+            val ziel = File(app.speicher.ordner(p.id), "f_${System.currentTimeMillis()}_$w.jpg")
+            val ok = withContext(Dispatchers.IO) {
+                try {
+                    val roh = File(context.cacheDir, "galerie_${System.currentTimeMillis()}.jpg")
+                    context.contentResolver.openInputStream(uri)?.use { ein -> roh.outputStream().use { ein.copyTo(it) } } ?: error("leer")
+                    Bilder.normalisieren(roh, ziel); true
+                } catch (ex: Exception) { false }
+            }
+            beschaeftigt = false
+            if (ok) e.fotos.add(EntwurfFoto(ziel.name, w)) else fehler = context.getString(R.string.fehler_foto)
+        }
+    }
     val besitzer = LocalLifecycleOwner.current
     val steuerung = remember {
         LifecycleCameraController(context).apply { setEnabledUseCases(LifecycleCameraController.IMAGE_CAPTURE) }
@@ -144,7 +163,7 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     }
     var geistAn by remember { mutableStateOf(true) }
 
-    Seite(titel = p.name, app = app, scrollen = true) {
+    Seite(titel = p.name, app = app, scrollen = false) {
         if (winkel != null) {
             Text(
                 stringResource(R.string.foto_x_von_y, e.fotos.size + 1, e.winkel.size, winkelName(winkel)),
@@ -156,10 +175,12 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
                 else -> R.string.tipp_oben
             }), style = MaterialTheme.typography.bodySmall)
         }
-        if (referenz != null) Text(stringResource(R.string.referenz_ins_bild, referenzName(referenz)),
+        if (referenz != null) Text(stringResource(R.string.referenz_ins_bild),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
 
-        Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(MaterialTheme.shapes.medium).background(Color.Black)) {
+        // Vorschau füllt den Platz, der übrig ist – immer 3:4 wie das Foto, damit das Geisterbild genau passt
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(Modifier.aspectRatio(3f / 4f, matchHeightConstraintsFirst = true).clip(MaterialTheme.shapes.medium).background(Color.Black)) {
             if (erlaubt) {
                 AndroidView(
                     factory = { ctx -> PreviewView(ctx).apply { controller = steuerung; scaleType = PreviewView.ScaleType.FILL_CENTER } },
@@ -176,6 +197,7 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
             }
             if (beschaeftigt) CircularProgressIndicator(Modifier.align(Alignment.Center))
         }
+        }
 
         if (geist != null) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.geisterbild), Modifier.weight(1f))
@@ -187,6 +209,10 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
         lux?.let { Text(stringResource(R.string.licht_jetzt, it.toInt()), style = MaterialTheme.typography.bodySmall) }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(
+                onClick = { galerie.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                enabled = !beschaeftigt && winkel != null,
+            ) { Text(stringResource(R.string.aus_galerie)) }
             if (e.fotos.isNotEmpty() && winkel != null) {
                 OutlinedButton(onClick = { speichern() }, enabled = !beschaeftigt) { Text(stringResource(R.string.fertig_ohne_rest)) }
             }

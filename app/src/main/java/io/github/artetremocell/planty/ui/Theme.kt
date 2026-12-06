@@ -113,7 +113,8 @@ fun Karte(modifier: Modifier = Modifier, farbe: Color? = null, inhalt: @Composab
 @Composable
 fun Zeile(links: String, rechts: String) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(links, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Text(rechts, style = MaterialTheme.typography.bodyLarge)
+        Text(links, Modifier.padding(end = 12.dp), style = MaterialTheme.typography.bodyMedium)
+        Text(rechts, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End)
     }
 }

@@ -87,7 +87,13 @@ fun OnlineBereich(app: AppZustand, p: Pflanze, b: Besuch) {
         }
     }
 
-    fun anfragen(a: Aufgabe) = if (app.einstellungen.internetGemerkt) starten(a) else frage = a
+    fun anfragen(a: Aufgabe) {
+        when {
+            app.einstellungen.schluessel(dienstId) == null -> keinSchluessel = true
+            app.einstellungen.internetGemerkt -> starten(a)
+            else -> frage = a
+        }
+    }
 
     Karte {
         Text(stringResource(R.string.online_titel), style = MaterialTheme.typography.titleMedium)
@@ -197,14 +203,14 @@ private fun ErkennungKarte(app: AppZustand, p: Pflanze, e: ErkennungErgebnis) {
         }
         Text(
             stringResource(if (e.dienst == "plantid") R.string.quelle_plantid else R.string.quelle_plantnet) +
-                (e.rest?.let { " · " + app_rest(it) } ?: ""),
+                (e.rest?.let { " · " + restText(it) } ?: ""),
             style = MaterialTheme.typography.labelSmall,
         )
     }
 }
 
 @Composable
-private fun app_rest(n: Int) = stringResource(R.string.rest_heute, n)
+private fun restText(n: Int) = stringResource(R.string.rest_heute, n)
 
 @Composable
 private fun Details(v: Vorschlag) {

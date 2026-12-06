@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.daten
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.daten
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
@@ -16,7 +16,7 @@ import javax.crypto.spec.GCMParameterSpec
  * gespeichert (der Keystore-Schlüssel verlässt das Gerät nie, auch nicht in Backups).
  */
 class Einstellungen(context: Context) {
-    private val prefs = context.getSharedPreferences("planty", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("floraspec", Context.MODE_PRIVATE)
 
     /** Gewählter Erkennungsdienst: "plantnet" oder "plantid". */
     var dienst: String
@@ -75,6 +75,6 @@ class Einstellungen(context: Context) {
     }
 
     private companion object {
-        const val ALIAS = "planty_api_schluessel"
+        const val ALIAS = "floraspec_api_schluessel"
     }
 }

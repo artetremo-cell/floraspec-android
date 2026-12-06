@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.content.Context
 import android.graphics.Color
@@ -8,7 +8,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
-import io.github.artetremocell.planty.R
+import io.github.artetremocell.floraspec.R
 import java.io.OutputStream
 
 /** A4-PDF mit zwei Referenzkarten (schwarzes Quadrat 5 × 5 cm) und einem 10-cm-Prüflineal für den Druck. */
@@ -56,7 +56,7 @@ object Referenzkarte {
             c.drawRect(qx, qy, qx + 5 * CM, qy + 5 * CM, schwarz)                  // Referenz: genau 5 × 5 cm
             c.drawRect(qx + CM, qy + CM, qx + 4 * CM, qy + 4 * CM, weiss)          // Muster innen, nur zur Orientierung
             c.drawRect(qx + 2 * CM, qy + 2 * CM, qx + 3 * CM, qy + 3 * CM, schwarz)
-            c.drawText("Planty", qx + 5.4f * CM, qy + 0.5f * CM, titel)
+            c.drawText("FloraSpec", qx + 5.4f * CM, qy + 0.5f * CM, titel)
             c.drawText(context.getString(R.string.pdf_karte1), qx + 5.4f * CM, qy + 1.2f * CM, text)
             c.drawText(context.getString(R.string.pdf_karte2), qx + 5.4f * CM, qy + 1.7f * CM, text)
             c.drawText(context.getString(R.string.pdf_karte3), qx + 5.4f * CM, qy + 2.2f * CM, text)

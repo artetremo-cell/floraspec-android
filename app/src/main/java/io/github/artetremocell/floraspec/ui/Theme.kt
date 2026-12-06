@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -32,34 +32,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
+import io.github.artetremocell.floraspec.R
 
-val PlantyGruen = Color(0xFF2F9E4A)
-val PlantyDunkel = Color(0xFF173F26)
-val PlantyHell = Color(0xFF8EE06A)
-val PlantyAkzent = Color(0xFFC6F36B)
+val FloraSpecGruen = Color(0xFF2F9E4A)
+val FloraSpecDunkel = Color(0xFF173F26)
+val FloraSpecHell = Color(0xFF8EE06A)
+val FloraSpecAkzent = Color(0xFFC6F36B)
 val Warnorange = Color(0xFFE08A00)
 val Warnrot = Color(0xFFD03A2F)
 
 private val hell = lightColorScheme(
-    primary = PlantyGruen, onPrimary = Color.White,
-    primaryContainer = Color(0xFFD5F2D0), onPrimaryContainer = PlantyDunkel,
-    secondary = PlantyDunkel, onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE6F4D5), onSecondaryContainer = PlantyDunkel,
+    primary = FloraSpecGruen, onPrimary = Color.White,
+    primaryContainer = Color(0xFFD5F2D0), onPrimaryContainer = FloraSpecDunkel,
+    secondary = FloraSpecDunkel, onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE6F4D5), onSecondaryContainer = FloraSpecDunkel,
     tertiary = Color(0xFF5E7D1E),
     background = Color(0xFFF8FBF5), surface = Color(0xFFF8FBF5),
 )
 private val dunkel = darkColorScheme(
-    primary = PlantyHell, onPrimary = PlantyDunkel,
+    primary = FloraSpecHell, onPrimary = FloraSpecDunkel,
     primaryContainer = Color(0xFF235C33), onPrimaryContainer = Color(0xFFD5F2D0),
-    secondary = PlantyAkzent, onSecondary = PlantyDunkel,
+    secondary = FloraSpecAkzent, onSecondary = FloraSpecDunkel,
     secondaryContainer = Color(0xFF2C4A2F), onSecondaryContainer = Color(0xFFE6F4D5),
-    tertiary = PlantyAkzent,
+    tertiary = FloraSpecAkzent,
     background = Color(0xFF0F1A12), surface = Color(0xFF0F1A12),
 )
 
 @Composable
-fun PlantyTheme(inhalt: @Composable () -> Unit) {
+fun FloraSpecTheme(inhalt: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) dunkel else hell, content = inhalt)
 }
 

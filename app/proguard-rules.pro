@@ -1,1 +1,1 @@
-# Planty: keine Reflection, nur org.json (Plattform) – Standardregeln reichen.
+# FloraSpec: keine Reflection, nur org.json (Plattform) – Standardregeln reichen.

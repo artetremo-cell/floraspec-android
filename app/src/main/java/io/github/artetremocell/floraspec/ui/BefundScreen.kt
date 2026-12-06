@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -32,12 +32,12 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.analyse.Hinweis
-import io.github.artetremocell.planty.analyse.Wachstum
-import io.github.artetremocell.planty.daten.Besuch
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.analyse.Hinweis
+import io.github.artetremocell.floraspec.analyse.Wachstum
+import io.github.artetremocell.floraspec.daten.Besuch
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Speicher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
@@ -94,7 +94,7 @@ private fun FotoAnsicht(app: AppZustand, p: Pflanze, b: Besuch) {
 @Composable
 private fun UrteilKarte(b: Besuch) {
     val (titel, farbe) = when (b.urteil) {
-        0 -> R.string.urteil_gesund to PlantyGruen
+        0 -> R.string.urteil_gesund to FloraSpecGruen
         1 -> R.string.urteil_leicht to Warnorange
         2 -> R.string.urteil_achtung to Warnrot
         else -> R.string.urteil_keine to MaterialTheme.colorScheme.outline

@@ -1,17 +1,17 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.analyse
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.analyse
 
 import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Auswertung eines Handyfotos – dieselben Farbregeln wie planty_kern (PC-Planty), angepasst an
+ * Auswertung eines Handyfotos – dieselben Farbregeln wie floraspec_kern (PC-FloraSpec), angepasst an
  * freihändige Fotos: kein fester Messbereich, die Pflanze ist die größte grüne Fläche (Bildmitte zählt mehr).
  *
  * Reines Kotlin ohne Android, damit es in Unit-Tests läuft. Pixel als ARGB-IntArray.
  */
 object Analyse {
-    const val GRUEN_SCHWELLE = 0.06          // Excess-Green (2g-r-b)/(r+g+b), wie planty_kern
+    const val GRUEN_SCHWELLE = 0.06          // Excess-Green (2g-r-b)/(r+g+b), wie floraspec_kern
     const val ZELLE = 4                      // Raster für zusammenhängende Flächen (Pixel je Zelle)
 
     const val KEIN = 0
@@ -24,7 +24,7 @@ object Analyse {
         return s > 60 && (2 * g - r - b) > GRUEN_SCHWELLE * s && g > r * 1.1
     }
 
-    /** Gelb wie planty_kern: Rot ≈ Grün, kaum Blau, nicht zu dunkel; Erde/Holz/Karton zählen nicht. */
+    /** Gelb wie floraspec_kern: Rot ≈ Grün, kaum Blau, nicht zu dunkel; Erde/Holz/Karton zählen nicht. */
     fun gelb(r: Int, g: Int, b: Int): Boolean {
         val s = r + g + b
         return s > 240 && r * 0.8 < g && g <= r * 1.1 && b < 0.75 * min(r, g) && (r + g - 2 * b) > 0.3 * s
@@ -59,7 +59,7 @@ object Analyse {
             val z = (y / ZELLE) * gw + x / ZELLE
             if (gruen(r, g, b)) { istGruen[i] = true; gruenZelle[z]++ } else if (gelb(r, g, b)) { istGelb[i] = true; gelbZelle[z]++ }
         }
-        val mindest = max(1, ZELLE * ZELLE * 8 / 100)          // ≥ 8 % der Zelle (planty_kern: > 20/255)
+        val mindest = max(1, ZELLE * ZELLE * 8 / 100)          // ≥ 8 % der Zelle (floraspec_kern: > 20/255)
         val grob = BooleanArray(gw * gh) { gruenZelle[it] >= mindest }
         val verbunden = dehnen(grob, gw, gh, 2)                   // Blätter einer Pflanze leicht verbinden
         val (label, groessen) = komponenten(verbunden, gw, gh)

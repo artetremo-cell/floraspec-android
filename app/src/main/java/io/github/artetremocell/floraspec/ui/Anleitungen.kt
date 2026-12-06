@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
+import io.github.artetremocell.floraspec.R
 
 /** Eine Anleitung: Titel, Schritte (Titel + Text), Links. Texte liegen in strings.xml (DE + EN). */
 data class Anleitung(val thema: String, val titel: Int, val schritte: List<Pair<Int, Int>>, val links: List<Pair<Int, String>> = emptyList())
@@ -109,8 +109,8 @@ fun HilfeScreen(app: AppZustand) {
 /** Kleine Zeichnungen zu den Anleitungen. */
 @Composable
 private fun Skizze(thema: String) {
-    val gruen = PlantyGruen
-    val hell = PlantyHell
+    val gruen = FloraSpecGruen
+    val hell = FloraSpecHell
     val rand = MaterialTheme.colorScheme.onSurface
     if (thema !in setOf("stippvisite", "geisterbild", "referenz")) return
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {

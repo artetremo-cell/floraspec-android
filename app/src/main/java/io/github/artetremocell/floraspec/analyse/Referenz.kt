@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.analyse
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.analyse
 
 import kotlin.math.PI
 import kotlin.math.abs
@@ -10,7 +10,7 @@ import kotlin.math.hypot
  * rund = Münze (Kreis, Durchmesser breiteMm), sonst Rechteck breiteMm × hoeheMm.
  */
 enum class ReferenzArt(val schluessel: String, val breiteMm: Double, val hoeheMm: Double, val rund: Boolean) {
-    KARTE("karte", 50.0, 50.0, false),              // Planty-Referenzkarte: schwarzes Quadrat 5 × 5 cm
+    KARTE("karte", 50.0, 50.0, false),              // FloraSpec-Referenzkarte: schwarzes Quadrat 5 × 5 cm
     BANKKARTE("bankkarte", 85.60, 53.98, false),    // EC-/Kredit-/Ausweiskarte (ISO/IEC 7810 ID-1)
     EURO_1("euro1", 23.25, 23.25, true),
     EURO_2("euro2", 25.75, 25.75, true),

@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,30 +9,30 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import io.github.artetremocell.planty.ui.AnleitungScreen
-import io.github.artetremocell.planty.ui.AppZustand
-import io.github.artetremocell.planty.ui.BefundScreen
-import io.github.artetremocell.planty.ui.EinstellungenScreen
-import io.github.artetremocell.planty.ui.HilfeScreen
-import io.github.artetremocell.planty.ui.KameraScreen
-import io.github.artetremocell.planty.ui.PflanzeScreen
-import io.github.artetremocell.planty.ui.ProfilScreen
-import io.github.artetremocell.planty.ui.PlantyTheme
-import io.github.artetremocell.planty.ui.ReferenzScreen
-import io.github.artetremocell.planty.ui.StartScreen
-import io.github.artetremocell.planty.ui.Ziel
+import io.github.artetremocell.floraspec.ui.AnleitungScreen
+import io.github.artetremocell.floraspec.ui.AppZustand
+import io.github.artetremocell.floraspec.ui.BefundScreen
+import io.github.artetremocell.floraspec.ui.EinstellungenScreen
+import io.github.artetremocell.floraspec.ui.HilfeScreen
+import io.github.artetremocell.floraspec.ui.KameraScreen
+import io.github.artetremocell.floraspec.ui.PflanzeScreen
+import io.github.artetremocell.floraspec.ui.ProfilScreen
+import io.github.artetremocell.floraspec.ui.FloraSpecTheme
+import io.github.artetremocell.floraspec.ui.ReferenzScreen
+import io.github.artetremocell.floraspec.ui.StartScreen
+import io.github.artetremocell.floraspec.ui.Ziel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Ab Android 15 zeichnet jede App hinter die Systemleisten – alle Bildschirme berücksichtigen die Insets
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { PlantyTheme { PlantyApp() } }
+        setContent { FloraSpecTheme { FloraSpecApp() } }
     }
 }
 
 @Composable
-fun PlantyApp() {
+fun FloraSpecApp() {
     val context = LocalContext.current
     val app = remember { AppZustand(context.applicationContext) }
     BackHandler(enabled = app.stapel.size > 1) { app.zurueckTaste() }

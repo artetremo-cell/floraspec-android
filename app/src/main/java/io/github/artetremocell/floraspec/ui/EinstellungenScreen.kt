@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -34,8 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.BuildConfig
-import io.github.artetremocell.planty.R
+import io.github.artetremocell.floraspec.BuildConfig
+import io.github.artetremocell.floraspec.R
 
 @Composable
 fun EinstellungenScreen(app: AppZustand) {
@@ -84,7 +84,7 @@ fun EinstellungenScreen(app: AppZustand) {
         Karte {
             Text(stringResource(R.string.referenzkarte), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.referenzkarte_text), style = MaterialTheme.typography.bodySmall)
-            Button(onClick = { pdf.launch("planty-referenzkarte.pdf") }) { Text(stringResource(R.string.pdf_speichern)) }
+            Button(onClick = { pdf.launch("floraspec-referenzkarte.pdf") }) { Text(stringResource(R.string.pdf_speichern)) }
         }
 
         Karte {
@@ -100,7 +100,7 @@ fun EinstellungenScreen(app: AppZustand) {
             Text(stringResource(R.string.ueber), style = MaterialTheme.typography.titleMedium)
             Zeile(stringResource(R.string.version), BuildConfig.VERSION_NAME)
             Text(stringResource(R.string.ueber_text), style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = { links.openUri("https://github.com/artetremo-cell/planty-android") }) { Text("GitHub") }
+            TextButton(onClick = { links.openUri("https://github.com/artetremo-cell/floraspec-android") }) { Text("GitHub") }
         }
     }
 }

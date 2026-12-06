@@ -1,11 +1,11 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.analyse
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.analyse
 
 import kotlin.math.abs
 import kotlin.math.hypot
 
 /**
- * Findet die Planty-Referenzkarte im Foto: schwarzer Rahmen (5 × 5 cm, 1 cm breit), darin weißes Feld,
+ * Findet die FloraSpec-Referenzkarte im Foto: schwarzer Rahmen (5 × 5 cm, 1 cm breit), darin weißes Feld,
  * in der Mitte ein schwarzes Quadrat (1 × 1 cm). Liefert die 4 äußeren Ecken als Vorschlag für die Markierung
  * (der Nutzer bestätigt sie) – oder null, wenn nichts Passendes zu sehen ist.
  */

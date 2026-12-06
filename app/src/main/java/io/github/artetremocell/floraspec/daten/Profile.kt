@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.daten
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.daten
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -13,7 +13,7 @@ data class Phase(val id: String, val name: String, val tag: Richtwerte, val nach
                  val licht: ClosedFloatingPointRange<Double>?)
 
 /**
- * Pflanzenprofil im selben Format wie Planty am PC (planty_profil 2, Ordner pflanzenprofile_eingebaut):
+ * Pflanzenprofil im selben Format wie FloraSpec am PC (floraspec_profil 2, Ordner pflanzenprofile_eingebaut):
  * deutsche Texte, Übersetzungen unter "uebersetzungen" → Sprachcode.
  */
 data class Profil(

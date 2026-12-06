@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.online
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.online
 
 import android.util.Base64
 import org.json.JSONArray
@@ -164,7 +164,7 @@ object PlantNet : Dienst {
     }
 
     private fun multipart(url: String, bilder: List<ByteArray>, feld: String): JSONObject {
-        val grenze = "----planty" + System.nanoTime()
+        val grenze = "----floraspec" + System.nanoTime()
         val body = ByteArrayOutputStream()
         fun zeile(s: String) = body.write((s + "\r\n").toByteArray(Charsets.UTF_8))
         bilder.forEachIndexed { i, b ->
@@ -274,7 +274,7 @@ internal object Http {
                 doOutput = true
                 setRequestProperty("Content-Type", typ)
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "Planty-Android")
+                setRequestProperty("User-Agent", "FloraSpec-Android")
                 kopf.forEach { (k, v) -> setRequestProperty(k, v) }
                 setFixedLengthStreamingMode(body.size)
                 outputStream.use { it.write(body) }

@@ -1,7 +1,7 @@
-package io.github.artetremocell.planty
+package io.github.artetremocell.floraspec
 
-import io.github.artetremocell.planty.analyse.KartenSuche
-import io.github.artetremocell.planty.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.analyse.KartenSuche
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

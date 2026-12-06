@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,11 +27,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Profil
-import io.github.artetremocell.planty.daten.Profile
-import io.github.artetremocell.planty.daten.Richtwerte
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Profil
+import io.github.artetremocell.floraspec.daten.Profile
+import io.github.artetremocell.floraspec.daten.Richtwerte
 
 private fun von(r: ClosedFloatingPointRange<Double>, stellen: Int = 0, einheit: String = ""): String {
     val s = maxOf(stellen, if (r.start % 1.0 != 0.0 || r.endInclusive % 1.0 != 0.0) 1 else 0)

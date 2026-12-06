@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -38,10 +38,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.analyse.ReferenzArt
-import io.github.artetremocell.planty.daten.Besuch
-import io.github.artetremocell.planty.daten.Pflanze
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.daten.Besuch
+import io.github.artetremocell.floraspec.daten.Pflanze
 import java.text.DateFormat
 import java.util.Date
 

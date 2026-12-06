@@ -1,14 +1,14 @@
-package io.github.artetremocell.planty
+package io.github.artetremocell.floraspec
 
-import io.github.artetremocell.planty.analyse.Analyse
-import io.github.artetremocell.planty.analyse.Hinweis
-import io.github.artetremocell.planty.analyse.ReferenzArt
-import io.github.artetremocell.planty.analyse.ReferenzMarke
-import io.github.artetremocell.planty.analyse.Wachstum
-import io.github.artetremocell.planty.daten.Besuch
-import io.github.artetremocell.planty.daten.Foto
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.analyse.Analyse
+import io.github.artetremocell.floraspec.analyse.Hinweis
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.analyse.ReferenzMarke
+import io.github.artetremocell.floraspec.analyse.Wachstum
+import io.github.artetremocell.floraspec.daten.Besuch
+import io.github.artetremocell.floraspec.daten.Foto
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Speicher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

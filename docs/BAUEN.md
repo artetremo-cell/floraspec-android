@@ -1,11 +1,11 @@
-# Planty Android bauen
+# FloraSpec Android bauen
 
 Voraussetzungen: JDK 17+ (z. B. die JBR aus Android Studio), Android SDK mit Plattform 37.2 und Build-Tools 37.
 
 ```bash
 echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 ./gradlew testDebugUnitTest      # Unit-Tests (Bildauswertung, Referenz, Wachstum, Speicher)
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk (App-ID …planty.debug)
+./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk (App-ID …floraspec.debug)
 ./gradlew assembleRelease        # signiertes Release-APK
 ```
 
@@ -17,7 +17,7 @@ Release-APKs werden mit einem Schlüssel signiert, der **nicht** im Repo liegt:
 ```
 storeFile=/pfad/zu/planty-release.jks
 storePassword=…
-keyAlias=planty
+keyAlias=floraspec
 keyPassword=…
 ```
 
@@ -31,5 +31,5 @@ mit demselben Schlüssel über eine installierte App installieren.
 ## Pflanzenprofile
 
 `app/src/main/assets/pflanzenprofile/*.json` sind Kopien aus der PC-Version
-(`planty-healthcare/pflanzenprofile_eingebaut`, gleiches Format `planty_profil` 2). Bei Änderungen dort hierher
+(`floraspec/pflanzenprofile_eingebaut`, gleiches Format `floraspec_profil` 2). Bei Änderungen dort hierher
 kopieren; `cannabis.json` ist am PC im Code eingebaut und wurde daraus erzeugt. `ProfileTest` prüft alle Dateien.

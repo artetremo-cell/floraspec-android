@@ -1,8 +1,8 @@
-package io.github.artetremocell.planty
+package io.github.artetremocell.floraspec
 
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Profile
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Profile
+import io.github.artetremocell.floraspec.daten.Speicher
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

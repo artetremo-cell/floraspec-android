@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "planty-android"
+rootProject.name = "floraspec-android"
 include(":app")

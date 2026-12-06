@@ -1,13 +1,13 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import androidx.exifinterface.media.ExifInterface
-import io.github.artetremocell.planty.analyse.Analyse
-import io.github.artetremocell.planty.analyse.Befund
-import io.github.artetremocell.planty.analyse.ReferenzMarke
+import io.github.artetremocell.floraspec.analyse.Analyse
+import io.github.artetremocell.floraspec.analyse.Befund
+import io.github.artetremocell.floraspec.analyse.ReferenzMarke
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.max

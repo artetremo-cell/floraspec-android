@@ -10,17 +10,17 @@ val signierDatei = file(System.getProperty("user.home") + "/Android/schluessel/p
 val signierung = Properties().apply { if (signierDatei.exists()) signierDatei.inputStream().use { load(it) } }
 
 android {
-    namespace = "io.github.artetremocell.planty"
+    namespace = "io.github.artetremocell.floraspec"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "io.github.artetremocell.planty"
+        applicationId = "io.github.artetremocell.floraspec"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.0.1"
+        versionCode = 2
+        versionName = "0.0.2"
     }
 
     signingConfigs {

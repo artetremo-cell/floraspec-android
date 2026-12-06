@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.graphics.Bitmap
 import android.text.format.DateUtils
@@ -48,10 +48,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.analyse.ReferenzArt
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Speicher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -134,7 +134,7 @@ private fun PflanzenKarte(app: AppZustand, p: Pflanze) {
 @Composable
 fun UrteilPunkt(urteil: Int) {
     val farbe = when (urteil) {
-        0 -> PlantyGruen
+        0 -> FloraSpecGruen
         1 -> Warnorange
         2 -> Warnrot
         else -> MaterialTheme.colorScheme.outline

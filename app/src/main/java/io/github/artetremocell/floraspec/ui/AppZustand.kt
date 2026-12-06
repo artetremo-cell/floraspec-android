@@ -1,19 +1,19 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.content.Context
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import io.github.artetremocell.planty.analyse.Analyse
-import io.github.artetremocell.planty.analyse.ReferenzMarke
-import io.github.artetremocell.planty.daten.Besuch
-import io.github.artetremocell.planty.daten.Einstellungen
-import io.github.artetremocell.planty.daten.Foto
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.daten.Profil
-import io.github.artetremocell.planty.daten.Profile
+import io.github.artetremocell.floraspec.analyse.Analyse
+import io.github.artetremocell.floraspec.analyse.ReferenzMarke
+import io.github.artetremocell.floraspec.daten.Besuch
+import io.github.artetremocell.floraspec.daten.Einstellungen
+import io.github.artetremocell.floraspec.daten.Foto
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.daten.Profil
+import io.github.artetremocell.floraspec.daten.Profile
 import org.json.JSONObject
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.daten.Speicher
 
 /** Wohin die App gerade zeigt. Ein Stapel – „Zurück“ nimmt das oberste weg. */
 sealed interface Ziel {
@@ -111,7 +111,7 @@ class AppZustand(private val context: Context) {
     /** Wertet alle Fotos des Entwurfs aus und speichert die Stippvisite. */
     fun entwurfSpeichern(e: Entwurf): Besuch? {
         val p = pflanze(e.pflanzeId) ?: return null
-        var haupt: io.github.artetremocell.planty.analyse.Befund? = null
+        var haupt: io.github.artetremocell.floraspec.analyse.Befund? = null
         val fotos = e.fotos.mapNotNull { ef ->
             val a = Bilder.auswerten(java.io.File(speicher.ordner(p.id), ef.datei), ef.marke) ?: return@mapNotNull null
             val b = a.befund
@@ -121,7 +121,7 @@ class AppZustand(private val context: Context) {
         }
         val h = haupt ?: return null
         // Einschätzung aus dem ersten (Haupt-)Foto, Gelb/Flecken als Mittel aller Winkel
-        val gemittelt = io.github.artetremocell.planty.analyse.Befund(
+        val gemittelt = io.github.artetremocell.floraspec.analyse.Befund(
             h.breite, h.hoehe, h.pflanzePixel, h.anteilProzent,
             fotos.map { it.gelb }.average(), fotos.map { it.flecken }.average(),
             h.farbton, h.saettigung, h.helligkeit, h.schaerfe, h.rahmen, ByteArray(0))

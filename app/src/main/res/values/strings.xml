@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Planty</string>
+    <string name="app_name" translatable="false">FloraSpec</string>
     <string name="stippvisite">Quick Visit</string>
     <string name="zurueck">Back</string>
     <string name="hilfe">Help &amp; guides</string>
@@ -9,7 +9,7 @@
     <string name="neue_stippvisite">New quick visit</string>
     <string name="standard_name">My plant</string>
     <string name="willkommen_titel">Welcome to Quick Visit</string>
-    <string name="willkommen_text">Drop by, take a photo, done: Planty looks at your plant and tells you how it looks and how it seems to be doing – no camera hardware needed, just your phone. Come back days or weeks later and Planty works out how much leaf area has grown.</string>
+    <string name="willkommen_text">Drop by, take a photo, done: FloraSpec looks at your plant and tells you how it looks and how it seems to be doing – no camera hardware needed, just your phone. Come back days or weeks later and FloraSpec works out how much leaf area has grown.</string>
     <string name="so_gehts">How it works</string>
     <string name="ausblenden">Hide</string>
     <string name="noch_kein_besuch">No quick visit yet</string>
@@ -22,7 +22,7 @@
     <string name="abbrechen">Cancel</string>
 
     <string name="ref_ohne">No reference (rough only, with ghost image)</string>
-    <string name="ref_karte">Planty reference card (5 × 5 cm, recommended)</string>
+    <string name="ref_karte">FloraSpec reference card (5 × 5 cm, recommended)</string>
     <string name="ref_bankkarte">Bank, credit or ID card</string>
     <string name="ref_euro1">1 euro coin</string>
     <string name="ref_euro2">2 euro coin</string>
@@ -42,15 +42,15 @@
     <string name="tipp_vorne">Take a step back and photograph the plant from the front, at half its height.</string>
     <string name="tipp_seite">Now a quarter turn around the plant and once more from the side.</string>
     <string name="referenz_ins_bild">Place the reference flat next to the plant, at leaf height.</string>
-    <string name="kamera_erlauben">Planty needs the camera to photograph your plant. Photos stay on your phone.</string>
+    <string name="kamera_erlauben">FloraSpec needs the camera to photograph your plant. Photos stay on your phone.</string>
     <string name="erlauben">Allow</string>
     <string name="geisterbild">Ghost image (last photo)</string>
-    <string name="geist_erster_besuch">On your next visit Planty overlays this photo as a ghost image so you shoot from the same distance.</string>
+    <string name="geist_erster_besuch">On your next visit FloraSpec overlays this photo as a ghost image so you shoot from the same distance.</string>
     <string name="licht_jetzt">Light right now: %1$d lux (phone light sensor)</string>
     <string name="fertig_ohne_rest">Done</string>
     <string name="aus_galerie">From gallery</string>
     <string name="gross_titel">That\'s a big one!</string>
-    <string name="gross_text">The plant already fills a large part of the picture, so from above Planty can\'t see every leaf. Would you like to add photos from the front and from the side? That makes the measurement more accurate – and next time Planty will ask for the same angles automatically.</string>
+    <string name="gross_text">The plant already fills a large part of the picture, so from above FloraSpec can\'t see every leaf. Would you like to add photos from the front and from the side? That makes the measurement more accurate – and next time FloraSpec will ask for the same angles automatically.</string>
     <string name="ja_weitere">Yes, 2 more photos</string>
     <string name="nein_reicht">No, that\'s enough</string>
     <string name="fehler_foto">The photo could not be saved.</string>
@@ -72,7 +72,7 @@
     <string name="urteil_keine">No plant found</string>
     <string name="urteil_vorsicht">This is a simple colour-based estimate – no substitute for a close look. For diseases and pests use the online check below.</string>
     <string name="h_wirkt_gesund">Healthy green, no noticeable yellow or brown spots.</string>
-    <string name="h_keine_pflanze">Planty finds hardly any green in the picture. Is the whole plant in view and well lit?</string>
+    <string name="h_keine_pflanze">FloraSpec finds hardly any green in the picture. Is the whole plant in view and well lit?</string>
     <string name="h_unscharf">The photo is a little blurry – values may be less accurate.</string>
     <string name="h_foto_dunkel">The photo is rather dark – more light makes the analysis more accurate.</string>
     <string name="h_pflanze_klein">The plant is very small in the picture. Move a bit closer.</string>
@@ -102,7 +102,7 @@
     <string name="lux_hell">bright</string>
     <string name="lux_sehr_hell">very bright</string>
     <string name="lux_sonne">full sun</string>
-    <string name="ohne_referenz_hinweis">Without a reference Planty measures leaf area as a share of the image. For real cm², choose a reference (plant → reference).</string>
+    <string name="ohne_referenz_hinweis">Without a reference FloraSpec measures leaf area as a share of the image. For real cm², choose a reference (plant → reference).</string>
     <string name="wachstum">Growth</string>
     <string name="wachstum_erster">This is the first quick visit. Come back in a few days – then you\'ll see here how much leaf area has grown.</string>
     <string name="wachstum_kein_vergleich">No comparison possible: the photos were taken from different angles than last time.</string>
@@ -114,12 +114,12 @@
     <string name="pro_tag">Ø per day</string>
 
     <string name="online_titel">Online recognition</string>
-    <string name="online_text">Planty can send the photos to %1$s to identify the species or to look for diseases and pests.</string>
+    <string name="online_text">FloraSpec can send the photos to %1$s to identify the species or to look for diseases and pests.</string>
     <string name="pflanze_erkennen">Identify plant</string>
     <string name="krankheiten_pruefen">Check diseases &amp; pests</string>
     <string name="dienst_wechseln">Choose service</string>
     <string name="internet_titel">Send to the internet?</string>
-    <string name="internet_text">Planty would like to send %2$d photo(s) of this quick visit to %1$s. Location data is removed first; only the image is sent. Without your consent nothing leaves your phone.</string>
+    <string name="internet_text">FloraSpec would like to send %2$d photo(s) of this quick visit to %1$s. Location data is removed first; only the image is sent. Without your consent nothing leaves your phone.</string>
     <string name="entscheidung_merken">Remember my choice (don\'t ask again)</string>
     <string name="senden">Send</string>
     <string name="lieber_nicht">Better not</string>
@@ -179,7 +179,7 @@
     <string name="wie_bekomme_ich">How do I get a key for %1$s?</string>
     <string name="internet">Internet</string>
     <string name="ohne_nachfrage">Send without asking</string>
-    <string name="ohne_nachfrage_text">When off, Planty asks before every upload to a recognition service. Without online recognition, Quick Visit never connects to the internet.</string>
+    <string name="ohne_nachfrage_text">When off, FloraSpec asks before every upload to a recognition service. Without online recognition, Quick Visit never connects to the internet.</string>
     <string name="referenzkarte">Reference card</string>
     <string name="referenzkarte_text">PDF to print: two cards with a black square of exactly 5 × 5 cm and a test ruler to check your printer\'s scaling.</string>
     <string name="pdf_speichern">Save PDF</string>
@@ -189,11 +189,11 @@
     <string name="alle_anleitungen">All guides</string>
     <string name="anleitungen_wieder">Show guides on first use again</string>
     <string name="anleitungen_zurueckgesetzt">Guides will be shown again</string>
-    <string name="ueber">About Planty</string>
+    <string name="ueber">About FloraSpec</string>
     <string name="version">Version</string>
-    <string name="ueber_text">Planty – a guardian for all plants, from windowsill to greenhouse. Beta version: please report bugs! License: PolyForm Noncommercial 1.0.0.</string>
+    <string name="ueber_text">FloraSpec – a guardian for all plants, from windowsill to greenhouse. Beta version: please report bugs! License: PolyForm Noncommercial 1.0.0.</string>
 
-    <string name="pdf_titel">Planty reference card</string>
+    <string name="pdf_titel">FloraSpec reference card</string>
     <string name="pdf_anleitung">1. Print at “Actual size” or “100 %” – NOT “Fit to page”.\n2. Check: the ruler below must be exactly 10 cm long (measure with a real ruler).\n3. Cut out the card and glue it onto stiff cardboard. Don\'t use glossy lamination – reflections get in the way.\n4. On every quick visit, lay or stick it flat next to the plant at leaf height.</string>
     <string name="pdf_lineal">← exactly 10 cm?</string>
     <string name="pdf_karte1">Reference for Quick Visit.</string>
@@ -215,13 +215,13 @@
     <string name="a_stipp_1t">Add a plant</string>
     <string name="a_stipp_1">Tap “New plant”, give it a name and choose whether you use a reference (recommended for accurate growth values).</string>
     <string name="a_stipp_2t">Take a photo</string>
-    <string name="a_stipp_2">Photograph the whole plant from above, in good light, without flash. If the plant is big, Planty asks for two more photos from the front and from the side.</string>
+    <string name="a_stipp_2">Photograph the whole plant from above, in good light, without flash. If the plant is big, FloraSpec asks for two more photos from the front and from the side.</string>
     <string name="a_stipp_3t">Read the result</string>
-    <string name="a_stipp_3">Planty measures the leaf area, looks for yellow leaves and brown spots, rates the shade of green and – if your phone has a light sensor – the light at the spot. Everything happens on the phone, without internet.</string>
+    <string name="a_stipp_3">FloraSpec measures the leaf area, looks for yellow leaves and brown spots, rates the shade of green and – if your phone has a light sensor – the light at the spot. Everything happens on the phone, without internet.</string>
     <string name="a_stipp_4t">Come back</string>
-    <string name="a_stipp_4">Make the next quick visit days or weeks later. The ghost image helps you photograph the plant the same way again. Planty then calculates how much leaf area has grown – in total and on average per day.</string>
+    <string name="a_stipp_4">Make the next quick visit days or weeks later. The ghost image helps you photograph the plant the same way again. FloraSpec then calculates how much leaf area has grown – in total and on average per day.</string>
     <string name="a_stipp_5t">Optional: identify online</string>
-    <string name="a_stipp_5">With a free key from Pl@ntNet or plant.id, Planty identifies the species, shows care tips and looks for diseases and pests. Planty always asks before going online.</string>
+    <string name="a_stipp_5">With a free key from Pl@ntNet or plant.id, FloraSpec identifies the species, shows care tips and looks for diseases and pests. FloraSpec always asks before going online.</string>
 
     <string name="a_geist_titel">The ghost image</string>
     <string name="a_geist_1t">What is it?</string>
@@ -229,17 +229,17 @@
     <string name="a_geist_2t">Line it up</string>
     <string name="a_geist_2">Move the phone until pot and plant match the ghost image as closely as possible. Watch the rim of the pot: it doesn\'t grow and shows you the right distance.</string>
     <string name="a_geist_3t">Why?</string>
-    <string name="a_geist_3">Without a reference Planty compares how much of the picture the plant fills. That\'s only right if you shoot from the same distance. With a reference the distance doesn\'t matter – the ghost image still helps to hit the same angles.</string>
+    <string name="a_geist_3">Without a reference FloraSpec compares how much of the picture the plant fills. That\'s only right if you shoot from the same distance. With a reference the distance doesn\'t matter – the ghost image still helps to hit the same angles.</string>
 
     <string name="a_ref_titel">The reference</string>
     <string name="a_ref_1t">What for?</string>
-    <string name="a_ref_1">A photo shows pixels, not centimetres. If an object of known size is in the picture, Planty converts the leaf area into real cm². Then it doesn\'t matter whether you stand a bit closer or further away next time.</string>
+    <string name="a_ref_1">A photo shows pixels, not centimetres. If an object of known size is in the picture, FloraSpec converts the leaf area into real cm². Then it doesn\'t matter whether you stand a bit closer or further away next time.</string>
     <string name="a_ref_2t">What works?</string>
-    <string name="a_ref_2">Most accurate is the Planty reference card (Settings → Reference card → PDF). But things you already have work too: a bank or ID card, a 1 euro, 2 euro or 50 cent coin, or a 5, 10 or 20 euro note. Larger references are more accurate than small ones – a coin is fine for small plants, a card is better.</string>
+    <string name="a_ref_2">Most accurate is the FloraSpec reference card (Settings → Reference card → PDF). But things you already have work too: a bank or ID card, a 1 euro, 2 euro or 50 cent coin, or a 5, 10 or 20 euro note. Larger references are more accurate than small ones – a coin is fine for small plants, a card is better.</string>
     <string name="a_ref_3t">Place it right</string>
     <string name="a_ref_3">Lay the reference flat next to the plant, roughly at leaf height (e.g. on the rim of the pot). If it lies much lower than the leaves, the plant looks bigger than it is. Don\'t put shiny coins directly in the light.</string>
     <string name="a_ref_4t">Mark it</string>
-    <string name="a_ref_4">After the photo you drag the corners of the marking onto the corners of the card, or the circle onto the edge of the coin. A magnifier shows the spot enlarged. Next time Planty suggests the last position.</string>
+    <string name="a_ref_4">After the photo you drag the corners of the marking onto the corners of the card, or the circle onto the edge of the coin. A magnifier shows the spot enlarged. Next time FloraSpec suggests the last position.</string>
     <string name="a_ref_5t">Always the same one</string>
     <string name="a_ref_5">Use the same reference on every quick visit and put it in roughly the same place. The reference itself never counts as leaf area – not even the greenish 5 euro note.</string>
 
@@ -248,7 +248,7 @@
     <string name="a_pn_1">Open “Create a Pl@ntNet account” below and sign up for free with your email address. Then confirm the email.</string>
     <string name="a_pn_2t">Copy the key</string>
     <string name="a_pn_2">Log in at my.plantnet.org. In your account you\'ll find the section for the API key. Generate a key there if there isn\'t one yet, and copy it.</string>
-    <string name="a_pn_3t">Enter it in Planty</string>
+    <string name="a_pn_3t">Enter it in FloraSpec</string>
     <string name="a_pn_3">Settings → “API key for Pl@ntNet” → paste → Save. The key is stored encrypted on the phone.</string>
     <string name="a_pn_4t">Good to know</string>
     <string name="a_pn_4">500 requests per day are free, which is plenty. Disease recognition only knows selected species and diseases. According to Pl@ntNet your images are not stored. One free account per person is allowed – don\'t share your key.</string>
@@ -258,19 +258,19 @@
     <string name="a_pi_1">Open “Create a Kindwise account” below (Kindwise is the company behind plant.id) and sign up.</string>
     <string name="a_pi_2t">Create a key</string>
     <string name="a_pi_2">In the Kindwise admin area, create an API key for plant.id and copy it.</string>
-    <string name="a_pi_3t">Enter it in Planty</string>
+    <string name="a_pi_3t">Enter it in FloraSpec</string>
     <string name="a_pi_3">Settings → “API key for plant.id” → paste → Save. Then choose plant.id under “Recognition service”.</string>
     <string name="a_pi_4t">Costs</string>
-    <string name="a_pi_4">There are 100 free credits to try it out. Every identification and every disease check costs one credit. After that you can buy credits (see the prices link, last seen from about 5 cents per request). Planty never buys anything itself.</string>
+    <string name="a_pi_4">There are 100 free credits to try it out. Every identification and every disease check costs one credit. After that you can buy credits (see the prices link, last seen from about 5 cents per request). FloraSpec never buys anything itself.</string>
 
     <string name="a_ds_titel">Privacy</string>
     <string name="a_ds_1t">Everything stays on the phone</string>
-    <string name="a_ds_1">Photos, measurements and plants are stored only in the app storage of your phone. Planty has no server of its own and collects no data.</string>
+    <string name="a_ds_1">Photos, measurements and plants are stored only in the app storage of your phone. FloraSpec has no server of its own and collects no data.</string>
     <string name="a_ds_2t">Online only on request</string>
     <string name="a_ds_2">Only when you tap “Identify plant” or “Check diseases” and agree are the photos of this quick visit sent to the chosen service. Location data is removed first.</string>
     <string name="a_ds_3t">Your keys</string>
     <string name="a_ds_3">API keys are encrypted with Android\'s keystore and are not backed up. On a new phone, simply enter them again.</string>
-    <string name="karte_gefunden">Planty card found automatically ✓ Quickly check that the points sit on the corners.</string>
+    <string name="karte_gefunden">FloraSpec card found automatically ✓ Quickly check that the points sit on the corners.</string>
     <string name="karte_nicht_gefunden">Card not found automatically – please set the corners by hand.</string>
     <string name="kamera_nicht_bereit">The camera is not ready yet. Wait a moment or pick a photo from the gallery.</string>
     <string name="kamera_haengt">The camera did not respond. Try again or pick a photo from the gallery.</string>
@@ -281,7 +281,7 @@
     <string name="profil_ansehen">Guide values</string>
     <string name="profil_suchen">Search (e.g. tomato, mint, cactus)</string>
     <string name="profil_keins">No profile</string>
-    <string name="profil_hinweis">Guide values for climate and light per phase – useful when you place the plant or check on it. The same profiles as in Planty on the PC.</string>
+    <string name="profil_hinweis">Guide values for climate and light per phase – useful when you place the plant or check on it. The same profiles as in FloraSpec on the PC.</string>
     <string name="profil_grenzen">Cold / heat limit</string>
     <string name="profil_tag">Day</string>
     <string name="profil_nacht">Night</string>

@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.content.Context
 import androidx.compose.foundation.clickable
@@ -31,15 +31,15 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.daten.Besuch
-import io.github.artetremocell.planty.daten.Pflanze
-import io.github.artetremocell.planty.online.DienstFehler
-import io.github.artetremocell.planty.online.Dienste
-import io.github.artetremocell.planty.online.ErkennungErgebnis
-import io.github.artetremocell.planty.online.GesundheitErgebnis
-import io.github.artetremocell.planty.online.Problem
-import io.github.artetremocell.planty.online.Vorschlag
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.daten.Besuch
+import io.github.artetremocell.floraspec.daten.Pflanze
+import io.github.artetremocell.floraspec.online.DienstFehler
+import io.github.artetremocell.floraspec.online.Dienste
+import io.github.artetremocell.floraspec.online.ErkennungErgebnis
+import io.github.artetremocell.floraspec.online.GesundheitErgebnis
+import io.github.artetremocell.floraspec.online.Problem
+import io.github.artetremocell.floraspec.online.Vorschlag
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
@@ -39,11 +39,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.analyse.KartenSuche
-import io.github.artetremocell.planty.analyse.ReferenzArt
-import io.github.artetremocell.planty.analyse.ReferenzMarke
-import io.github.artetremocell.planty.daten.Speicher
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.analyse.KartenSuche
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.analyse.ReferenzMarke
+import io.github.artetremocell.floraspec.daten.Speicher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -75,7 +75,7 @@ fun ReferenzScreen(app: AppZustand, pflanzeId: String, fotoIndex: Int) {
         if (b == null) {
             CircularProgressIndicator()
         } else {
-            // Startvorschlag: Planty-Karte automatisch gefunden, sonst Markierung des vorigen Fotos
+            // Startvorschlag: FloraSpec-Karte automatisch gefunden, sonst Markierung des vorigen Fotos
             // (Referenz liegt meist am selben Platz), sonst mittig
             val gefunden = remember(ef.datei) {
                 if (art == ReferenzArt.KARTE) KartenSuche.suchen(Bilder.pixel(b), b.width, b.height) else null
@@ -88,7 +88,7 @@ fun ReferenzScreen(app: AppZustand, pflanzeId: String, fotoIndex: Int) {
             var marke by remember(ef.datei) { mutableStateOf(start) }
             if (art == ReferenzArt.KARTE) Text(
                 stringResource(if (gefunden != null) R.string.karte_gefunden else R.string.karte_nicht_gefunden),
-                color = if (gefunden != null) PlantyGruen else Warnorange, style = MaterialTheme.typography.titleSmall,
+                color = if (gefunden != null) FloraSpecGruen else Warnorange, style = MaterialTheme.typography.titleSmall,
             )
             Markierer(b.asImageBitmap(), marke) { marke = it }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -1,5 +1,5 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.ui
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.ui
 
 import android.Manifest
 import android.content.Context
@@ -60,14 +60,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import io.github.artetremocell.planty.R
-import io.github.artetremocell.planty.analyse.ReferenzArt
+import io.github.artetremocell.floraspec.R
+import io.github.artetremocell.floraspec.analyse.ReferenzArt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-const val GROSS_AB_PROZENT = 35.0       // ab diesem Bildanteil bittet Planty um weitere Winkel
+const val GROSS_AB_PROZENT = 35.0       // ab diesem Bildanteil bittet FloraSpec um weitere Winkel
 
 @Composable
 fun winkelName(w: String): String = stringResource(
@@ -129,7 +129,7 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     }
 
     val lux = rememberLichtsensor(context)
-    // Alternativ: vorhandenes Foto aus der Galerie (dann ohne Lichtmessung – das Licht von damals kennt Planty nicht)
+    // Alternativ: vorhandenes Foto aus der Galerie (dann ohne Lichtmessung – das Licht von damals kennt FloraSpec nicht)
     val galerie = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         val w = e.naechsterWinkel()
         if (uri == null || w == null) return@rememberLauncherForActivityResult

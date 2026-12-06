@@ -1,8 +1,8 @@
-// Planty – https://github.com/artetremo-cell/planty-android (PolyForm Noncommercial 1.0.0)
-package io.github.artetremocell.planty.daten
+// FloraSpec – https://github.com/artetremo-cell/floraspec-android (PolyForm Noncommercial 1.0.0)
+package io.github.artetremocell.floraspec.daten
 
-import io.github.artetremocell.planty.analyse.ReferenzMarke
-import io.github.artetremocell.planty.analyse.Wachstum
+import io.github.artetremocell.floraspec.analyse.ReferenzMarke
+import io.github.artetremocell.floraspec.analyse.Wachstum
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File

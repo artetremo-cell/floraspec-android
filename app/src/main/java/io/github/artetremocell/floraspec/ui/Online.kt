@@ -60,6 +60,7 @@ fun OnlineBereich(app: AppZustand, p: Pflanze, b: Besuch) {
     var laeuft by remember { mutableStateOf<Aufgabe?>(null) }
     var fehler by remember { mutableStateOf<String?>(null) }
     val dienstId = app.einstellungen.dienst
+    val textFehlerNetz = stringResource(R.string.fehler_netz)
 
     fun starten(a: Aufgabe) {
         val schluessel = app.einstellungen.schluessel(dienstId)
@@ -80,7 +81,7 @@ fun OnlineBereich(app: AppZustand, p: Pflanze, b: Besuch) {
             } catch (e: DienstFehler) {
                 fehler = fehlerText(context, e)
             } catch (e: Exception) {
-                fehler = context.getString(R.string.fehler_netz) + "\n" + e.message
+                fehler = textFehlerNetz + "\n" + e.message
             } finally {
                 laeuft = null
             }

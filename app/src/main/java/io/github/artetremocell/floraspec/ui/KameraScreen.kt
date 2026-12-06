@@ -100,12 +100,15 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     val referenz = ReferenzArt.von(p.referenz)
     val winkel = e.naechsterWinkel()
 
+    val textFehlerAuswertung = stringResource(R.string.fehler_auswertung)
+    val textFehlerFoto = stringResource(R.string.fehler_foto)
+
     fun speichern() {
         beschaeftigt = true
         scope.launch {
             val b = withContext(Dispatchers.Default) { app.entwurfSpeichern(e) }
             beschaeftigt = false
-            if (b != null) app.ersetze(Ziel.Befund(p.id, b.id)) else fehler = context.getString(R.string.fehler_auswertung)
+            if (b != null) app.ersetze(Ziel.Befund(p.id, b.id)) else fehler = textFehlerAuswertung
         }
     }
 
@@ -144,7 +147,7 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
                 } catch (ex: Exception) { false }
             }
             beschaeftigt = false
-            if (ok) e.fotos.add(EntwurfFoto(ziel.name, w)) else fehler = context.getString(R.string.fehler_foto)
+            if (ok) e.fotos.add(EntwurfFoto(ziel.name, w)) else fehler = textFehlerFoto
         }
     }
     val besitzer = LocalLifecycleOwner.current

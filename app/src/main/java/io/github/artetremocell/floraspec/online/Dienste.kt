@@ -285,13 +285,28 @@ internal object Http {
         try {
             val code = try { c.responseCode } catch (e: IOException) { throw DienstFehler(DienstFehler.Grund.NETZ, e.message) }
             val strom = if (code in 200..299) c.inputStream else c.errorStream
-            val text = strom?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+            val text = strom?.use { begrenztLesen(it) }?.toString(Charsets.UTF_8) ?: ""
             if (code !in 200..299) throw fehler(code, text)
             return try { JSONObject(text) } catch (e: Exception) { throw DienstFehler(DienstFehler.Grund.ANTWORT, text.take(200)) }
         } finally {
             c.disconnect()
         }
     }
+}
+
+/** Höchstens [MAX_ANTWORT] Bytes lesen – eine riesige (oder endlose) Antwort darf den Speicher der App nicht füllen. */
+internal const val MAX_ANTWORT = 2 * 1024 * 1024
+
+internal fun begrenztLesen(strom: java.io.InputStream, max: Int = MAX_ANTWORT): ByteArray {
+    val aus = java.io.ByteArrayOutputStream()
+    val puffer = ByteArray(8192)
+    while (true) {
+        val n = strom.read(puffer)
+        if (n < 0) break
+        if (aus.size() + n > max) throw DienstFehler(DienstFehler.Grund.ANTWORT, "Antwort zu groß (über ${max / 1024 / 1024} MB)")
+        aus.write(puffer, 0, n)
+    }
+    return aus.toByteArray()
 }
 
 internal fun enc(s: String): String = URLEncoder.encode(s, "UTF-8")

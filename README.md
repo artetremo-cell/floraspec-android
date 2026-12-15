@@ -1,6 +1,6 @@
 # FloraSpec für Android
 
-**Version 0.0.2 – Beta.** FloraSpec ist ein Wächter für alle Pflanzen, von der Fensterbank bis zum Gewächshaus.
+**Version 0.0.3 – Beta.** FloraSpec ist ein Wächter für alle Pflanzen, von der Fensterbank bis zum Gewächshaus.
 Diese App ist der Anfang der Android-Version von [FloraSpec](https://github.com/artetremo-cell/floraspec).
 
 ## Stippvisite (Quick Visit)

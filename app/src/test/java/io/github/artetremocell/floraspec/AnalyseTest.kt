@@ -57,6 +57,37 @@ class AnalyseTest {
     }
 
     @Test
+    fun klebebandBlasseHaelfteGlanzlicht() {
+        val w = 800; val h = 600
+        val px = IntArray(w * h) { erde }
+        for (y in 0 until h) for (x in 0 until w) {
+            val d = hypot(x - 400.0, y - 300.0)
+            if (d < 100) px[y * w + x] = blatt
+            if (d < 100 && x >= 400) px[y * w + x] = rgb(180, 186, 170)      // blasse Hälfte (nur schwach grün)
+            if (hypot(x - 360.0, y - 300.0) < 6) px[y * w + x] = rgb(245, 245, 240)  // Glanzlicht, umschlossen
+            if (x in 519..544 && y in 300..590) px[y * w + x] = rgb(170, 230, 60)  // Klebeband, ~20 px neben dem Blatt
+        }
+        val b = Analyse.auswerten(px, w, h)
+        val m = { x: Int, y: Int -> b.maske[y * w + x].toInt() }
+        assertEquals("Klebeband", Analyse.KEIN, m(530, 500))
+        assertEquals("blasse Hälfte", Analyse.PFLANZE, m(480, 300))
+        assertEquals("Glanzlicht", Analyse.PFLANZE, m(360, 300))
+        assertEquals("Erde", Analyse.KEIN, m(400, 450))
+        assertEquals(PI * 100 * 100, b.pflanzePixel.toDouble(), PI * 100 * 100 * 0.03)
+    }
+
+    @Test
+    fun ueberbelichtetGibtHinweis() {
+        val w = 400; val h = 300
+        val px = IntArray(w * h) { erde }
+        for (y in 0 until h) for (x in 0 until w) if (hypot(x - 200.0, y - 150.0) < 80) px[y * w + x] = rgb(200, 255, 120)
+        val b = Analyse.auswerten(px, w, h)
+        assertTrue("anschlag ${b.anschlagProzent}", b.anschlagProzent > 90)
+        assertTrue(Hinweis.FOTO_HELL in Analyse.hinweise(b, 3000f))
+        assertTrue(Hinweis.FOTO_HELL !in Analyse.hinweise(Analyse.auswerten(bild(w, h, 80.0), w, h), 3000f))
+    }
+
+    @Test
     fun erdeAmRandIstKeinFleck() {
         val w = 400; val h = 300
         val b = Analyse.auswerten(bild(w, h, 60.0), w, h)

@@ -75,6 +75,7 @@
     <string name="h_keine_pflanze">FloraSpec finds hardly any green in the picture. Is the whole plant in view and well lit?</string>
     <string name="h_unscharf">The photo is a little blurry – values may be less accurate.</string>
     <string name="h_foto_dunkel">The photo is rather dark – more light makes the analysis more accurate.</string>
+    <string name="h_foto_hell">The plant is overexposed in this photo – yellowed leaves can then look green. Use a little less direct light, or tap a bright leaf so the phone exposes darker.</string>
     <string name="h_pflanze_klein">The plant is very small in the picture. Move a bit closer.</string>
     <string name="h_gelb_leicht">A few yellow spots on the leaves. On older, lower leaves this is often normal.</string>
     <string name="h_gelb_deutlich">Clearly yellow leaves. Possible causes: too much or too little water, nutrient deficiency, too little light.</string>

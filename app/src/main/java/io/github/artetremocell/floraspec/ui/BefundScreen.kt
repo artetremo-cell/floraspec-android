@@ -116,6 +116,7 @@ fun hinweisText(h: Hinweis): Int = when (h) {
     Hinweis.KEINE_PFLANZE -> R.string.h_keine_pflanze
     Hinweis.UNSCHARF -> R.string.h_unscharf
     Hinweis.FOTO_DUNKEL -> R.string.h_foto_dunkel
+    Hinweis.FOTO_HELL -> R.string.h_foto_hell
     Hinweis.PFLANZE_KLEIN -> R.string.h_pflanze_klein
     Hinweis.GELB_LEICHT -> R.string.h_gelb_leicht
     Hinweis.GELB_DEUTLICH -> R.string.h_gelb_deutlich

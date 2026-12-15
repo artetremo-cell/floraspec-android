@@ -74,6 +74,7 @@
     <string name="h_keine_pflanze">FloraSpec findet kaum Grün im Bild. Ist die Pflanze ganz im Bild und gut beleuchtet?</string>
     <string name="h_unscharf">Das Foto ist etwas unscharf – die Werte können ungenauer sein.</string>
     <string name="h_foto_dunkel">Das Foto ist recht dunkel – bei mehr Licht wird die Auswertung genauer.</string>
+    <string name="h_foto_hell">Das Foto ist an der Pflanze überbelichtet – vergilbte Blätter können dann grün wirken. Etwas weniger direktes Licht oder auf ein helles Blatt tippen, damit das Handy dunkler belichtet.</string>
     <string name="h_pflanze_klein">Die Pflanze ist im Bild sehr klein. Geh etwas näher heran.</string>
     <string name="h_gelb_leicht">Ein paar gelbe Stellen an den Blättern. Bei älteren, unteren Blättern ist das oft normal.</string>
     <string name="h_gelb_deutlich">Deutlich gelbe Blätter. Mögliche Ursachen: zu viel oder zu wenig Wasser, Nährstoffmangel, zu wenig Licht.</string>

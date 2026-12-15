@@ -124,7 +124,7 @@ class AppZustand(private val context: Context) {
         val gemittelt = io.github.artetremocell.floraspec.analyse.Befund(
             h.breite, h.hoehe, h.pflanzePixel, h.anteilProzent,
             fotos.map { it.gelb }.average(), fotos.map { it.flecken }.average(),
-            h.farbton, h.saettigung, h.helligkeit, h.schaerfe, h.rahmen, ByteArray(0))
+            h.farbton, h.saettigung, h.helligkeit, h.schaerfe, h.rahmen, ByteArray(0), h.anschlagProzent)
         val hinweise = Analyse.hinweise(gemittelt, e.lux)
         val besuch = Besuch(System.currentTimeMillis(), fotos, e.lux, hinweise.map { it.name }, Analyse.urteil(hinweise))
         speicher.speichern(p.copy(besuche = p.besuche + besuch))

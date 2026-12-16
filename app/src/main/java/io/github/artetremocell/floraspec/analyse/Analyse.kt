@@ -13,6 +13,8 @@ import kotlin.math.min
 object Analyse {
     const val GRUEN_SCHWELLE = 0.06          // Excess-Green (2g-r-b)/(r+g+b), wie floraspec_kern
     const val RAND_SCHWELLE = 0.02           // schwach grün (Blattrand, blasse Blätter): zählt nur an sicherem Grün
+    const val MIN_HELL = 120                 // r+g+b: dunklere Pixel nie grün (Farbrauschen in dunklen Töpfen/Zeltwand), wie floraspec_kern
+    const val RAND_MIN_HELL = 200            // schwach grün erst ab dieser Helligkeit (dunkles Grau mit Grünstich)
     const val STARK_SCHWELLE = 0.15          // kräftig grün: entscheidet, welche Fläche die Pflanze ist
     const val ZELLE = 4                      // Raster für zusammenhängende Flächen (Pixel je Zelle)
     const val BRUECKE = 1                    // Lücken bis 1 Zelle gelten als verbunden (floraspec_kern BRUECKE 3)
@@ -28,13 +30,13 @@ object Analyse {
 
     fun gruen(r: Int, g: Int, b: Int): Boolean {
         val s = r + g + b
-        return s > 60 && (2 * g - r - b) > GRUEN_SCHWELLE * s && g > r * 1.1
+        return s > MIN_HELL && (2 * g - r - b) > GRUEN_SCHWELLE * s && g > r * 1.1
     }
 
     /** Nur leicht grün (Blattrand, Halbschatten, blasse Blätter bei starkem Licht) – zählt nur, wenn es an sicherem Grün hängt. */
     fun schwachGruen(r: Int, g: Int, b: Int): Boolean {
         val s = r + g + b
-        return s > 60 && (2 * g - r - b) > RAND_SCHWELLE * s && b < g && g >= 0.97 * r && !gelb(r, g, b)
+        return s > RAND_MIN_HELL && (2 * g - r - b) > RAND_SCHWELLE * s && b < g && g >= 0.97 * r && !gelb(r, g, b)
     }
 
     /** Gelb wie floraspec_kern: Rot ≈ Grün, kaum Blau, nicht zu dunkel; Erde/Holz/Karton zählen nicht. */

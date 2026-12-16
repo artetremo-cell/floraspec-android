@@ -46,4 +46,18 @@ class BeschnittTest {
         val alt = Speicher.alsJson(p.copy(beschnittVorher = null)).apply { remove("beschnitt_vorher") }
         assertNull(Speicher.ausJson(alt).beschnittVorher)
     }
+
+    @Test fun loeschenBehaeltAusgleich() {
+        val b1 = Besuch(1000, emptyList(), null, emptyList(), 0)
+        val b2 = Besuch(2000, emptyList(), null, emptyList(), 0, beschnitt = BeschnittInfo(1000, "OK", 20.0, 1.25))
+        val b3 = Besuch(3000, emptyList(), null, emptyList(), 0)
+        val b4 = b3.copy(beschnitt = BeschnittInfo(2000, "OK", 50.0, 2.0))
+        val p = Pflanze("p1", "Test", 0, null, besuche = listOf(b1, b2, b3))
+        assertEquals(1.25, p.ohneBesuch(2000).ausgleich(1000, 3000), 1e-9)
+        assertEquals(2.5, p.copy(besuche = listOf(b1, b2, b4)).ohneBesuch(2000).ausgleich(1000, 3000), 1e-9)
+        // kein Foto danach: „nachher“ fehlt wieder
+        assertEquals(1000L, p.copy(besuche = listOf(b1, b2)).ohneBesuch(2000).beschnittVorher)
+        assertNull(p.copy(besuche = listOf(b2)).ohneBesuch(2000).beschnittVorher)
+        assertEquals(listOf(b2, b3), p.ohneBesuch(1000).besuche)
+    }
 }

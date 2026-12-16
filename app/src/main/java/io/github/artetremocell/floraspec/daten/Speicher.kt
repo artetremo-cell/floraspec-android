@@ -57,6 +57,22 @@ data class Pflanze(
     /** Produkt der Beschnitt-Faktoren der Stippvisiten nach `von` bis einschließlich `bis`. */
     fun ausgleich(von: Long, bis: Long): Double =
         besuche.filter { it.id > von && it.id <= bis }.mapNotNull { it.beschnitt?.faktor }.fold(1.0) { a, f -> a * f }
+
+    /**
+     * Ohne eine Stippvisite. War sie „nach dem Beschneiden“, bleibt der Ausgleich erhalten: Er geht auf die nächste
+     * Stippvisite über; gibt es keine, fehlt wieder das Nachher-Foto (sofern die Stippvisite vorher noch da ist).
+     */
+    fun ohneBesuch(besuchId: Long): Pflanze {
+        val weg = besuche.firstOrNull { it.id == besuchId } ?: return this
+        val rest = besuche.filter { it.id != besuchId }
+        val laeuft = beschnittVorher?.takeIf { it != besuchId }
+        val info = weg.beschnitt ?: return copy(besuche = rest, beschnittVorher = laeuft)
+        val naechste = rest.filter { it.id > besuchId }.minByOrNull { it.id }
+            ?: return copy(besuche = rest,
+                beschnittVorher = laeuft ?: info.vorher.takeIf { v -> !info.nachgetragen && rest.any { it.id == v } })
+        val neu = naechste.beschnitt?.let { it.copy(faktor = it.faktor * info.faktor) } ?: info.copy(vorher = besuchId)
+        return copy(besuche = rest.map { if (it.id == naechste.id) it.copy(beschnitt = neu) else it }, beschnittVorher = laeuft)
+    }
 }
 
 /** Alles liegt im privaten App-Speicher: filesDir/pflanzen/<id>/pflanze.json + Fotos. Nichts verlässt das Handy. */
@@ -90,8 +106,7 @@ class Speicher(private val wurzel: File) {
     fun besuchLoeschen(p: Pflanze, besuchId: Long): Pflanze {
         val b = p.besuche.firstOrNull { it.id == besuchId } ?: return p
         b.fotos.forEach { datei(p, it).delete() }
-        val neu = p.copy(besuche = p.besuche.filter { it.id != besuchId },
-            beschnittVorher = p.beschnittVorher?.takeIf { it != besuchId })
+        val neu = p.ohneBesuch(besuchId)
         speichern(neu)
         return neu
     }

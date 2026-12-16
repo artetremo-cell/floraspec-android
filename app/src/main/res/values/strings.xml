@@ -293,4 +293,28 @@
     <string name="profil_vpd">VPD</string>
     <string name="profil_vpd_info">VPD (vapour pressure deficit) combines temperature and humidity: too low = too damp, too high = the plant dries out.</string>
     <string name="profil_nichts_gefunden">No profile found. "Windowsill", "Balcony" or "Garden" fit almost any plant.</string>
+    <string name="beschneiden">✂️ Prune</string>
+    <string name="beschneiden_text">So that cut-off leaves don\'t count as shrinking: first a quick visit before, then prune, then one after – from the same position (the ghost image helps). FloraSpec compares and checks whether leaves are really gone or just turned yellow/brown.</string>
+    <string name="beschneiden_letzte">Your last quick visit is %1$d min old – not pruned yet? Then you can use it as “before”.</string>
+    <string name="beschneiden_vorher_foto">Photograph before</string>
+    <string name="beschneiden_letzte_nehmen">Use last quick visit as before</string>
+    <string name="beschnitt_laeuft_titel">✂️ Pruning in progress</string>
+    <string name="beschnitt_laeuft_text">Before is photographed. Now prune at your leisure, then photograph after from the same position.</string>
+    <string name="beschnitt_nachher_foto">Photograph after</string>
+    <string name="beschnitt_abbrechen">Cancel – didn\'t prune after all</string>
+    <string name="kamera_beschnitt_vorher">✂️ Photo BEFORE pruning</string>
+    <string name="kamera_beschnitt_nachher">✂️ Photo AFTER pruning – same position as before (ghost image)</string>
+    <string name="beschnitt_titel">✂️ Pruned</string>
+    <string name="beschnitt_nachgetragen">added afterwards</string>
+    <string name="beschnitt_ok">Leaves removed: leaf area −%1$s %%. Doesn\'t count as shrinking in growth.</string>
+    <string name="beschnitt_nichts">Hardly any difference to before (−%1$s %%) – phone photos vary a little, or the leaves were hidden. Growth stays unchanged.</string>
+    <string name="beschnitt_verfaerbt">Attention: −%1$s %%, but most of the missing green turned yellow/brown instead of being gone. Please check – this looks more like discoloured leaves.</string>
+    <string name="beschnitt_faktor">Growth compensation: ×%1$s</string>
+    <string name="beschnitt_nachgetragen_hinweis">Added afterwards: compared with the quick visit before – the growth in between is part of the drop and isn\'t counted.</string>
+    <string name="beschnitt_entfernen">Not pruned – remove entry</string>
+    <string name="beschnitt_nachtragen">✂️ Pruned before this quick visit? Add it</string>
+    <string name="beschnitt_nachtragen_text">FloraSpec compares this quick visit with the one before. If leaves are missing, the drop doesn\'t count as shrinking – but the growth between both visits isn\'t counted either.</string>
+    <string name="wachstum_ausgleich">✂️ Pruning included: growth as if nothing had been cut off.</string>
+    <string name="verlauf_beschnitt">Orange = quick visit after pruning ✂️</string>
+    <string name="beschnitt_unsicher">Comparison unreliable (−%1$s %%): the after photo shows hardly any plant or more than 2/3 are missing – more likely a failed photo. Growth isn\'t compensated; best delete the quick visit and photograph after again.</string>
 </resources>

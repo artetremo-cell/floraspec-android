@@ -172,6 +172,10 @@ fun KameraScreen(app: AppZustand, pflanzeId: String) {
     var geistAn by remember { mutableStateOf(true) }
 
     Seite(titel = p.name, app = app, scrollen = false) {
+        if (e.beschnitt != KEIN_BESCHNITT) Text(
+            stringResource(if (e.beschnitt == BESCHNITT_VORHER) R.string.kamera_beschnitt_vorher else R.string.kamera_beschnitt_nachher),
+            style = MaterialTheme.typography.titleSmall, color = Warnorange,
+        )
         if (winkel != null) {
             Text(
                 stringResource(R.string.foto_x_von_y, e.fotos.size + 1, e.winkel.size, winkelName(winkel)),

@@ -29,13 +29,18 @@ sealed interface Ziel {
 }
 
 /** Eine Stippvisite, die gerade aufgenommen wird (noch nicht gespeichert). */
-class Entwurf(val pflanzeId: String, startWinkel: List<String>) {
+class Entwurf(val pflanzeId: String, startWinkel: List<String>, val beschnitt: Int = KEIN_BESCHNITT) {
     val winkel = mutableStateListOf<String>().apply { addAll(startWinkel) }
     val fotos = mutableStateListOf<EntwurfFoto>()
     var lux: Float? = null
     var grossGefragt = false
     fun naechsterWinkel(): String? = winkel.getOrNull(fotos.size)
 }
+
+const val KEIN_BESCHNITT = 0
+const val BESCHNITT_VORHER = 1          // Stippvisite vor dem Schneiden
+const val BESCHNITT_NACHHER = 2         // Stippvisite nach dem Schneiden (wird mit der vorher verglichen)
+const val BESCHNITT_LETZTE_MIN = 180    // so frisch darf die letzte Stippvisite sein, um als „vorher“ zu zählen
 
 /** markiert = Referenz markiert oder übersprungen (bei Pflanzen ohne Referenz egal). */
 data class EntwurfFoto(val datei: String, val winkel: String, val marke: ReferenzMarke? = null, val markiert: Boolean = false)
@@ -95,11 +100,61 @@ class AppZustand(private val context: Context) {
     }
 
     /** Stippvisite starten: gleiche Winkel wie beim letzten Mal, sonst nur „oben“. */
-    fun stippvisiteStarten(p: Pflanze) {
+    fun stippvisiteStarten(p: Pflanze, beschnitt: Int = KEIN_BESCHNITT) {
         entwurf?.let { verwerfen(it) }
         val letzte = p.besuche.lastOrNull()?.fotos?.map { it.winkel }?.distinct()
-        entwurf = Entwurf(p.id, (letzte?.takeIf { it.isNotEmpty() } ?: listOf("oben")))
+        entwurf = Entwurf(p.id, (letzte?.takeIf { it.isNotEmpty() } ?: listOf("oben")), beschnitt)
         gehe(Ziel.Kamera(p.id))
+    }
+
+    /** Beschneiden: Stippvisite vorher – oder die letzte (frische) Stippvisite als vorher nehmen, dann gleich „nachher“. */
+    fun beschneidenStarten(p: Pflanze, letzteAlsVorher: Boolean) {
+        val letzte = p.besuche.lastOrNull()
+        if (letzteAlsVorher && letzte != null) {
+            speicher.speichern(p.copy(beschnittVorher = letzte.id)); geaendert()
+        } else stippvisiteStarten(p, BESCHNITT_VORHER)
+    }
+
+    /** Nach dem Schneiden: Stippvisite nachher (Geisterbild = Foto von vorher). */
+    fun beschnittNachher(p: Pflanze) = stippvisiteStarten(p, BESCHNITT_NACHHER)
+
+    fun beschnittAbbrechen(p: Pflanze) {
+        pflanze(p.id)?.let { speicher.speichern(it.copy(beschnittVorher = null)) }
+        geaendert()
+    }
+
+    /** Ohne Knopf geschnitten: Stippvisite `besuchId` gilt als „nach dem Beschneiden“, verglichen mit der davor.
+     *  Das Wachstum zwischen beiden zählt dann nicht mit (es steckt im Rückgang). */
+    fun beschnittNachtragen(p: Pflanze, besuchId: Long) {
+        val akt = pflanze(p.id) ?: return
+        val b = akt.besuche.firstOrNull { it.id == besuchId } ?: return
+        val vorher = akt.besuche.lastOrNull { it.id < besuchId } ?: return
+        val info = beschnittVergleich(vorher, b)?.copy(nachgetragen = true) ?: return
+        speicher.speichern(akt.copy(besuche = akt.besuche.map { if (it.id == besuchId) it.copy(beschnitt = info) else it }))
+        geaendert()
+    }
+
+    fun beschnittEntfernen(p: Pflanze, besuchId: Long) {
+        val akt = pflanze(p.id) ?: return
+        speicher.speichern(akt.copy(besuche = akt.besuche.map { if (it.id == besuchId) it.copy(beschnitt = null) else it }))
+        geaendert()
+    }
+
+    /** Vergleich vorher/nachher → BeschnittInfo (null: keine gemeinsamen Winkel). */
+    fun beschnittVergleich(vorher: Besuch, nachher: Besuch): io.github.artetremocell.floraspec.daten.BeschnittInfo? {
+        val v = io.github.artetremocell.floraspec.analyse.Wachstum.vergleichen(vorher.messungen(), nachher.messungen(), 0.0) ?: return null
+        val rueckgang = -v.prozent
+        val winkel = nachher.fotos.map { it.winkel }.filter { w -> vorher.fotos.any { it.winkel == w } }.toSet()
+        fun mittel(b: Besuch, wert: (Foto) -> Double) = b.fotos.filter { it.winkel in winkel }.map(wert).average()
+        // anteil zählt Grün + Gelb; gelb/flecken sind Anteile an der Pflanze → in % des Bildes umrechnen
+        val braun = { f: Foto -> f.anteil * (f.gelb + f.flecken) / 100.0 }
+        val gruen = { f: Foto -> f.anteil - braun(f) }
+        val stufe = io.github.artetremocell.floraspec.analyse.Beschnitt.urteil(
+            rueckgang, mittel(vorher, gruen), mittel(nachher, gruen), mittel(vorher, braun), mittel(nachher, braun),
+            nachher.hinweise.contains(io.github.artetremocell.floraspec.analyse.Hinweis.KEINE_PFLANZE.name))
+        val faktor = if (stufe == io.github.artetremocell.floraspec.analyse.Beschnitt.Stufe.OK)
+            io.github.artetremocell.floraspec.analyse.Beschnitt.faktor(rueckgang) else 1.0
+        return io.github.artetremocell.floraspec.daten.BeschnittInfo(vorher.id, stufe.name, rueckgang, faktor)
     }
 
     fun verwerfen(e: Entwurf) {
@@ -126,8 +181,20 @@ class AppZustand(private val context: Context) {
             fotos.map { it.gelb }.average(), fotos.map { it.flecken }.average(),
             h.farbton, h.saettigung, h.helligkeit, h.schaerfe, h.rahmen, ByteArray(0), h.anschlagProzent)
         val hinweise = Analyse.hinweise(gemittelt, e.lux)
-        val besuch = Besuch(System.currentTimeMillis(), fotos, e.lux, hinweise.map { it.name }, Analyse.urteil(hinweise))
-        speicher.speichern(p.copy(besuche = p.besuche + besuch))
+        var besuch = Besuch(System.currentTimeMillis(), fotos, e.lux, hinweise.map { it.name }, Analyse.urteil(hinweise))
+        var neu = p.copy(besuche = p.besuche + besuch)
+        when (e.beschnitt) {
+            BESCHNITT_VORHER -> neu = neu.copy(beschnittVorher = besuch.id)
+            BESCHNITT_NACHHER -> {
+                val vorher = p.besuche.firstOrNull { it.id == p.beschnittVorher } ?: p.besuche.lastOrNull()
+                vorher?.let { beschnittVergleich(it, besuch) }?.let { info ->
+                    besuch = besuch.copy(beschnitt = info)
+                    neu = p.copy(besuche = p.besuche + besuch)
+                }
+                neu = neu.copy(beschnittVorher = null)
+            }
+        }
+        speicher.speichern(neu)
         if (entwurf === e) entwurf = null
         geaendert()
         return besuch

@@ -22,6 +22,15 @@ data class Foto(
     val marke: String?,             // ReferenzMarke.alsText()
 )
 
+/** Diese Stippvisite ist „nach dem Beschneiden“: verglichen mit der Stippvisite vorher. */
+data class BeschnittInfo(
+    val vorher: Long,               // id der Stippvisite vorher
+    val stufe: String,              // Beschnitt.Stufe.name
+    val rueckgang: Double,          // Rückgang der Blattfläche in %
+    val faktor: Double,             // Ausgleich fürs Wachstum (≥ 1)
+    val nachgetragen: Boolean = false,
+)
+
 data class Besuch(
     val id: Long,                   // = Zeitpunkt in ms
     val fotos: List<Foto>,
@@ -30,6 +39,7 @@ data class Besuch(
     val urteil: Int,
     val erkennung: String? = null,  // JSON (ErkennungErgebnis.alsJson)
     val gesundheit: String? = null, // JSON (GesundheitErgebnis.alsJson)
+    val beschnitt: BeschnittInfo? = null,
 ) {
     fun messungen() = fotos.map { Wachstum.Messung(it.winkel, it.cm2, it.anteil) }
 }
@@ -42,7 +52,12 @@ data class Pflanze(
     val art: String? = null,        // erkannter Name (aus der Online-Erkennung, falls übernommen)
     val besuche: List<Besuch> = emptyList(),
     val profil: String? = null,     // id eines Pflanzenprofils (assets/pflanzenprofile) oder null
-)
+    val beschnittVorher: Long? = null, // Beschneiden läuft: id der Stippvisite vorher (Nachher-Foto fehlt noch)
+) {
+    /** Produkt der Beschnitt-Faktoren der Stippvisiten nach `von` bis einschließlich `bis`. */
+    fun ausgleich(von: Long, bis: Long): Double =
+        besuche.filter { it.id > von && it.id <= bis }.mapNotNull { it.beschnitt?.faktor }.fold(1.0) { a, f -> a * f }
+}
 
 /** Alles liegt im privaten App-Speicher: filesDir/pflanzen/<id>/pflanze.json + Fotos. Nichts verlässt das Handy. */
 class Speicher(private val wurzel: File) {
@@ -75,7 +90,8 @@ class Speicher(private val wurzel: File) {
     fun besuchLoeschen(p: Pflanze, besuchId: Long): Pflanze {
         val b = p.besuche.firstOrNull { it.id == besuchId } ?: return p
         b.fotos.forEach { datei(p, it).delete() }
-        val neu = p.copy(besuche = p.besuche.filter { it.id != besuchId })
+        val neu = p.copy(besuche = p.besuche.filter { it.id != besuchId },
+            beschnittVorher = p.beschnittVorher?.takeIf { it != besuchId })
         speichern(neu)
         return neu
     }
@@ -89,6 +105,7 @@ class Speicher(private val wurzel: File) {
             put("referenz", p.referenz ?: JSONObject.NULL)
             put("art", p.art ?: JSONObject.NULL)
             put("profil", p.profil ?: JSONObject.NULL)
+            put("beschnitt_vorher", p.beschnittVorher ?: JSONObject.NULL)
             put("besuche", JSONArray().apply {
                 p.besuche.forEach { b ->
                     put(JSONObject().apply {
@@ -98,6 +115,12 @@ class Speicher(private val wurzel: File) {
                         put("urteil", b.urteil)
                         put("erkennung", b.erkennung ?: JSONObject.NULL)
                         put("gesundheit", b.gesundheit ?: JSONObject.NULL)
+                        put("beschnitt", b.beschnitt?.let { x ->
+                            JSONObject().apply {
+                                put("vorher", x.vorher); put("stufe", x.stufe); put("rueckgang", x.rueckgang)
+                                put("faktor", x.faktor); put("nachgetragen", x.nachgetragen)
+                            }
+                        } ?: JSONObject.NULL)
                         put("fotos", JSONArray().apply {
                             b.fotos.forEach { f ->
                                 put(JSONObject().apply {
@@ -126,6 +149,7 @@ class Speicher(private val wurzel: File) {
                 referenz = o.textOderNull("referenz"),
                 art = o.textOderNull("art"),
                 profil = if (o.has("profil")) o.textOderNull("profil") else null,
+                beschnittVorher = if (o.isNull("beschnitt_vorher")) null else o.optLong("beschnitt_vorher"),
                 besuche = (0 until besuche.length()).map { i ->
                     val b = besuche.getJSONObject(i)
                     val fotos = b.optJSONArray("fotos") ?: JSONArray()
@@ -137,6 +161,10 @@ class Speicher(private val wurzel: File) {
                         urteil = b.optInt("urteil", 0),
                         erkennung = b.textOderNull("erkennung"),
                         gesundheit = b.textOderNull("gesundheit"),
+                        beschnitt = b.optJSONObject("beschnitt")?.let { x ->
+                            BeschnittInfo(x.getLong("vorher"), x.optString("stufe", "OK"), x.optDouble("rueckgang", 0.0),
+                                x.optDouble("faktor", 1.0), x.optBoolean("nachgetragen", false))
+                        },
                         fotos = (0 until fotos.length()).map { j ->
                             val f = fotos.getJSONObject(j)
                             Foto(

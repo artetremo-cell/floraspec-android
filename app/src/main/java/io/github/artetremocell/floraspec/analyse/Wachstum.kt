@@ -23,9 +23,12 @@ object Wachstum {
         val proTag: Double?,        // Ø je Tag in % (Zinseszins), null bei < 1 Tag Abstand
         val tage: Double,
         val winkel: Int,            // wie viele Winkel verglichen wurden
+        val ausgleich: Double = 1.0, // Beschnitt-Ausgleich, mit dem jetztWert multipliziert wurde
     )
 
-    fun vergleichen(vorher: List<Messung>, jetzt: List<Messung>, tage: Double): Vergleich? {
+    /** ausgleich: Produkt der Beschnitt-Faktoren dazwischen – das Wachstum rechnet, als wäre nichts abgeschnitten
+     *  worden (der Beschnitt zählt nicht als Schrumpfen). jetztWert enthält den Ausgleich. */
+    fun vergleichen(vorher: List<Messung>, jetzt: List<Messung>, tage: Double, ausgleich: Double = 1.0): Vergleich? {
         val gemeinsam = jetzt.map { it.winkel }.filter { w -> vorher.any { it.winkel == w } }.distinct()
         if (gemeinsam.isEmpty()) return null
         fun mittel(l: List<Messung>, cm: Boolean) = gemeinsam.map { w ->
@@ -33,9 +36,9 @@ object Wachstum {
         }.average()
         val cm = gemeinsam.all { w -> vorher.any { it.winkel == w && it.cm2 != null } && jetzt.any { it.winkel == w && it.cm2 != null } }
         val a = mittel(vorher.filter { !cm || it.cm2 != null }, cm)
-        val b = mittel(jetzt.filter { !cm || it.cm2 != null }, cm)
+        val b = mittel(jetzt.filter { !cm || it.cm2 != null }, cm) * ausgleich
         if (a <= 0.0) return null
         val q = b / a
-        return Vergleich(a, b, cm, (q - 1) * 100, if (tage >= 1.0) (q.pow(1.0 / tage) - 1) * 100 else null, tage, gemeinsam.size)
+        return Vergleich(a, b, cm, (q - 1) * 100, if (tage >= 1.0) (q.pow(1.0 / tage) - 1) * 100 else null, tage, gemeinsam.size, ausgleich)
     }
 }

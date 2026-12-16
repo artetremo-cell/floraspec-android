@@ -56,8 +56,10 @@ fun BefundScreen(app: AppZustand, pflanzeId: String, besuchId: Long) {
     Seite(titel = p.name, app = app) {
         Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(b.id)),
             style = MaterialTheme.typography.labelLarge)
+        if (p.beschnittVorher == b.id) BeschnittLaeuftKarte(app, p)
         FotoAnsicht(app, p, b)
         UrteilKarte(b)
+        BeschnittKarte(app, p, b)
         Messwerte(b)
         WachstumKarte(p, b)
         OnlineBereich(app, p, b)
@@ -174,16 +176,60 @@ private fun WachstumKarte(p: Pflanze, b: Besuch) {
         return
     }
     val tage = { a: Besuch -> (b.id - a.id) / 86_400_000.0 }
-    val zumLetzten = Wachstum.vergleichen(davor.last().messungen(), b.messungen(), tage(davor.last()))
-    val seitAnfang = if (davor.size > 1) Wachstum.vergleichen(davor.first().messungen(), b.messungen(), tage(davor.first())) else null
+    // Beschnitt-Ausgleich: abgeschnittene Blätter zählen nicht als Schrumpfen
+    val vergleich = { a: Besuch -> Wachstum.vergleichen(a.messungen(), b.messungen(), tage(a), p.ausgleich(a.id, b.id)) }
+    // Direkt nach dem Schneiden: der Vergleich mit „vorher“ steht in der Beschnitt-Karte
+    val zumLetzten = if (b.beschnitt?.vorher == davor.last().id) null else vergleich(davor.last())
+    val seitAnfang = if (davor.size > 1) vergleich(davor.first()) else null
     Karte {
         Text(stringResource(R.string.wachstum), style = MaterialTheme.typography.titleMedium)
         if (zumLetzten == null && seitAnfang == null) Text(stringResource(R.string.wachstum_kein_vergleich))
         zumLetzten?.let { VergleichZeilen(stringResource(R.string.seit_letztem_besuch), it) }
         seitAnfang?.let { VergleichZeilen(stringResource(R.string.seit_erstem_besuch), it) }
+        if ((zumLetzten?.ausgleich ?: 1.0) > 1.0 || (seitAnfang?.ausgleich ?: 1.0) > 1.0) {
+            Text(stringResource(R.string.wachstum_ausgleich), style = MaterialTheme.typography.bodySmall)
+        }
         if (zumLetzten?.inCm2 == false || seitAnfang?.inCm2 == false) {
             Text(stringResource(R.string.wachstum_grob), style = MaterialTheme.typography.bodySmall, color = Warnorange)
         }
+    }
+}
+
+/** Ergebnis des Beschnitts – oder (ab der zweiten Stippvisite) „Beschnitt nachtragen“. */
+@Composable
+private fun BeschnittKarte(app: AppZustand, p: Pflanze, b: Besuch) {
+    val info = b.beschnitt
+    var nachtragen by remember { mutableStateOf(false) }
+    if (info == null) {
+        if (p.besuche.any { it.id < b.id } && p.beschnittVorher != b.id) {
+            androidx.compose.material3.TextButton(onClick = { nachtragen = true }) { Text(stringResource(R.string.beschnitt_nachtragen)) }
+        }
+        if (nachtragen) androidx.compose.material3.AlertDialog(
+            onDismissRequest = { nachtragen = false },
+            title = { Text(stringResource(R.string.beschnitt_nachtragen)) },
+            text = { Text(stringResource(R.string.beschnitt_nachtragen_text)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { nachtragen = false; app.beschnittNachtragen(p, b.id) }) { Text("OK") }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { nachtragen = false }) { Text(stringResource(R.string.abbrechen)) }
+            },
+        )
+        return
+    }
+    val (text, farbe) = when (info.stufe) {
+        "NICHTS" -> R.string.beschnitt_nichts to Warnorange
+        "VERFAERBT" -> R.string.beschnitt_verfaerbt to Warnorange
+        "UNSICHER" -> R.string.beschnitt_unsicher to Warnrot
+        else -> R.string.beschnitt_ok to FloraSpecGruen
+    }
+    Karte {
+        Text(stringResource(R.string.beschnitt_titel) + if (info.nachgetragen) " · " + stringResource(R.string.beschnitt_nachgetragen) else "",
+            style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(text, zahl(info.rueckgang)), color = farbe)
+        if (info.faktor > 1.0) Text(stringResource(R.string.beschnitt_faktor, zahl(info.faktor, 2)), style = MaterialTheme.typography.bodySmall)
+        if (info.nachgetragen) Text(stringResource(R.string.beschnitt_nachgetragen_hinweis), style = MaterialTheme.typography.bodySmall)
+        androidx.compose.material3.TextButton(onClick = { app.beschnittEntfernen(p, b.id) }) { Text(stringResource(R.string.beschnitt_entfernen)) }
     }
 }
 

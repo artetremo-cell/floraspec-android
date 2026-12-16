@@ -22,6 +22,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -57,6 +58,7 @@ fun PflanzeScreen(app: AppZustand, id: String) {
     var loeschen by remember { mutableStateOf(false) }
     var referenz by remember { mutableStateOf(false) }
     var besuchLoeschen by remember { mutableStateOf<Besuch?>(null) }
+    var beschneiden by remember { mutableStateOf(false) }
 
     Seite(
         titel = p.name,
@@ -69,6 +71,10 @@ fun PflanzeScreen(app: AppZustand, id: String) {
         p.art?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
         Button(onClick = { app.stippvisiteStarten(p) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.neue_stippvisite))
+        }
+        if (p.beschnittVorher != null) BeschnittLaeuftKarte(app, p)
+        else OutlinedButton(onClick = { beschneiden = true }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.beschneiden))
         }
         Karte {
             Zeile(stringResource(R.string.referenz), referenzName(ReferenzArt.von(p.referenz)))
@@ -85,7 +91,8 @@ fun PflanzeScreen(app: AppZustand, id: String) {
             ) {
                 UrteilPunkt(b.urteil)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(b.id)))
+                    Text((if (b.beschnitt != null) "✂️ " else "") +
+                        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(b.id)))
                     val f = b.fotos.first()
                     Text(
                         (f.cm2?.let { zahl(it, 0) + " cm²" } ?: stringResource(R.string.prozent_bild, zahl(f.anteil))) +
@@ -135,6 +142,32 @@ fun PflanzeScreen(app: AppZustand, id: String) {
             dismissButton = { TextButton(onClick = { referenz = false }) { Text(stringResource(R.string.abbrechen)) } },
         )
     }
+    if (beschneiden) {
+        val letzte = p.besuche.lastOrNull()
+        val minuten = letzte?.let { ((System.currentTimeMillis() - it.id) / 60_000).toInt() }
+        val frisch = minuten != null && minuten <= BESCHNITT_LETZTE_MIN
+        AlertDialog(
+            onDismissRequest = { beschneiden = false },
+            title = { Text(stringResource(R.string.beschneiden)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.beschneiden_text))
+                    if (frisch) Text(stringResource(R.string.beschneiden_letzte, minuten!!), style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = { beschneiden = false; app.beschneidenStarten(p, false) }) {
+                        Text(stringResource(R.string.beschneiden_vorher_foto))
+                    }
+                    if (frisch) TextButton(onClick = { beschneiden = false; app.beschneidenStarten(p, true) }) {
+                        Text(stringResource(R.string.beschneiden_letzte_nehmen))
+                    }
+                    TextButton(onClick = { beschneiden = false }) { Text(stringResource(R.string.abbrechen)) }
+                }
+            },
+        )
+    }
     if (loeschen) AlertDialog(
         onDismissRequest = { loeschen = false },
         title = { Text(stringResource(R.string.pflanze_loeschen)) },
@@ -160,6 +193,19 @@ fun PflanzeScreen(app: AppZustand, id: String) {
     }
 }
 
+/** Beschneiden läuft: vorher ist fotografiert, jetzt schneiden und nachher fotografieren. */
+@Composable
+fun BeschnittLaeuftKarte(app: AppZustand, p: Pflanze) {
+    Karte {
+        Text(stringResource(R.string.beschnitt_laeuft_titel), style = MaterialTheme.typography.titleMedium, color = Warnorange)
+        Text(stringResource(R.string.beschnitt_laeuft_text))
+        Button(onClick = { app.beschnittNachher(p) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.beschnitt_nachher_foto))
+        }
+        TextButton(onClick = { app.beschnittAbbrechen(p) }) { Text(stringResource(R.string.beschnitt_abbrechen)) }
+    }
+}
+
 /** Blattfläche über die Zeit (Hauptfoto „oben“): cm², wenn alle Besuche eine Referenz haben, sonst % des Bildes. */
 @Composable
 private fun VerlaufKarte(p: Pflanze) {
@@ -167,6 +213,7 @@ private fun VerlaufKarte(p: Pflanze) {
         val f = b.fotos.firstOrNull { it.winkel == "oben" } ?: b.fotos.first()
         Triple(b.id, f.cm2, f.anteil)
     }
+    val geschnitten = p.besuche.filter { it.beschnitt != null }.map { it.id }.toSet()
     val inCm2 = punkte.all { it.second != null }
     val werte = punkte.map { (t, cm, a) -> t to (if (inCm2) cm!! else a) }
     val farbe = MaterialTheme.colorScheme.primary
@@ -184,8 +231,16 @@ private fun VerlaufKarte(p: Pflanze) {
             val pfad = Path()
             werte.forEachIndexed { i, (t, w) -> val o = pos(t, w); if (i == 0) pfad.moveTo(o.x, o.y) else pfad.lineTo(o.x, o.y) }
             drawPath(pfad, farbe, style = Stroke(3.dp.toPx()))
-            werte.forEach { (t, w) -> drawCircle(farbe, 5.dp.toPx(), pos(t, w)) }
+            werte.forEach { (t, w) ->
+                if (t in geschnitten) {
+                    val x = pos(t, w).x
+                    drawLine(Warnorange, Offset(x, 0f), Offset(x, size.height), 2f,
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+                }
+                drawCircle(if (t in geschnitten) Warnorange else farbe, 5.dp.toPx(), pos(t, w))
+            }
         }
+        if (geschnitten.isNotEmpty()) Text(stringResource(R.string.verlauf_beschnitt), style = MaterialTheme.typography.bodySmall)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             val df = DateFormat.getDateInstance(DateFormat.SHORT)
             Text(df.format(Date(werte.first().first)), style = MaterialTheme.typography.labelSmall)

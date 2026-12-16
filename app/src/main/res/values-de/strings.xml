@@ -292,4 +292,28 @@
     <string name="profil_vpd">VPD</string>
     <string name="profil_vpd_info">VPD (Dampfdruckdefizit) fasst Temperatur und Luftfeuchte zusammen: zu niedrig = zu feucht, zu hoch = die Pflanze trocknet aus.</string>
     <string name="profil_nichts_gefunden">Kein Profil gefunden. „Fensterbrett“, „Balkon“ oder „Garten“ passen für fast jede Pflanze.</string>
+    <string name="beschneiden">✂️ Beschneiden</string>
+    <string name="beschneiden_text">Damit abgeschnittene Blätter nicht als Schrumpfen zählen: erst eine Stippvisite vorher, dann schneiden, dann eine nachher – aus derselben Position (das Geisterbild hilft). FloraSpec vergleicht und prüft, ob wirklich Blätter fehlen oder nur welche gelb/braun geworden sind.</string>
+    <string name="beschneiden_letzte">Deine letzte Stippvisite ist %1$d Min. alt – noch nicht geschnitten? Dann kannst du sie als „vorher“ nehmen.</string>
+    <string name="beschneiden_vorher_foto">Vorher fotografieren</string>
+    <string name="beschneiden_letzte_nehmen">Letzte Stippvisite als vorher nehmen</string>
+    <string name="beschnitt_laeuft_titel">✂️ Beschneiden läuft</string>
+    <string name="beschnitt_laeuft_text">Vorher ist fotografiert. Jetzt in Ruhe schneiden, dann aus derselben Position nachher fotografieren.</string>
+    <string name="beschnitt_nachher_foto">Nachher fotografieren</string>
+    <string name="beschnitt_abbrechen">Abbrechen – doch nicht geschnitten</string>
+    <string name="kamera_beschnitt_vorher">✂️ Foto VOR dem Schneiden</string>
+    <string name="kamera_beschnitt_nachher">✂️ Foto NACH dem Schneiden – gleiche Position wie vorher (Geisterbild)</string>
+    <string name="beschnitt_titel">✂️ Beschnitten</string>
+    <string name="beschnitt_nachgetragen">nachgetragen</string>
+    <string name="beschnitt_ok">Blätter entfernt: Blattfläche −%1$s %%. Zählt im Wachstum nicht als Schrumpfen.</string>
+    <string name="beschnitt_nichts">Kaum Unterschied zu vorher (−%1$s %%) – Handyfotos schwanken etwas, oder die Blätter waren verdeckt. Im Wachstum ändert sich nichts.</string>
+    <string name="beschnitt_verfaerbt">Achtung: −%1$s %%, aber das fehlende Grün ist großteils gelb/braun geworden statt weg. Bitte nachsehen – das sieht eher nach verfärbten Blättern aus.</string>
+    <string name="beschnitt_faktor">Ausgleich im Wachstum: ×%1$s</string>
+    <string name="beschnitt_nachgetragen_hinweis">Nachgetragen: verglichen mit der Stippvisite davor – das Wachstum dazwischen steckt im Rückgang und zählt nicht mit.</string>
+    <string name="beschnitt_entfernen">Kein Beschnitt – Eintrag entfernen</string>
+    <string name="beschnitt_nachtragen">✂️ Vor dieser Stippvisite beschnitten? Nachtragen</string>
+    <string name="beschnitt_nachtragen_text">FloraSpec vergleicht diese Stippvisite mit der davor. Fehlen Blätter, zählt der Rückgang nicht als Schrumpfen – das Wachstum zwischen beiden Besuchen zählt dann allerdings auch nicht mit.</string>
+    <string name="wachstum_ausgleich">✂️ Beschnitt eingerechnet: Wachstum so, als wäre nichts abgeschnitten worden.</string>
+    <string name="verlauf_beschnitt">Orange = Stippvisite nach dem Beschneiden ✂️</string>
+    <string name="beschnitt_unsicher">Vergleich unsicher (−%1$s %%): Im Nachher-Foto ist kaum Pflanze zu sehen oder mehr als 2/3 fehlen – eher ein misslungenes Foto. Im Wachstum wird nichts ausgeglichen; am besten die Stippvisite löschen und nachher neu fotografieren.</string>
 </resources>
